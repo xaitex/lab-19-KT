@@ -1,0 +1,16 @@
+<header id="site-header" class="site-header">
+  <p class="site-header__brand"><strong>Силовий Атлет</strong> <span class="site-header__author">- проєкт студента групи ІН-42 Бруяки Віталія Віталійовича</span></p>
+  <button class="site-header__menu-button button button--secondary" type="button" popovertarget="main-nav">Меню</button>
+  <nav id="main-nav" class="site-nav" popover aria-label="Основна навігація">
+    <ul class="site-nav__list">
+      <li><a class="site-nav__link" href="index.html">Каталог вправ</a></li>
+      <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+    </ul>
+  </nav>
+  <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 вправ</p>
+  <form class="site-header__search search" action="index.html" method="get" role="search">
+    <label class="search__label" for="site-search">Пошук вправи</label>
+    <input class="search__input form__control" type="search" id="site-search" name="q" placeholder="Наприклад, жим">
+    <button class="button button--primary" type="submit">Знайти</button>
+  </form>
+</header>

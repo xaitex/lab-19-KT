@@ -7,8 +7,8 @@
   <meta name="description" content="Силова вправа з каталогу «Силовий Атлет»: техніка виконання, характеристики та програма підходів за рівнями підготовки.">
   <!-- Канонічну адресу додає updatePageMeta: вона містить id вправи, якого в статичному HTML немає.
        og:url не вказано навмисно: без id адреса вела б на «Позицію не знайдено» -->
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Силовий Атлет">
   <meta property="og:locale" content="uk_UA">
@@ -19,68 +19,21 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ряди гантелей у залі й напис «Силовий Атлет»">
   <!-- blocking="render": після переходу з каталогу перший кадр чекає цей модуль, інакше анімація почалася б
-       без зображення (ЛР18). Сторінку відкрито напряму - переходу немає, і чекати нічого -->
-  <script type="module" src="js/details-page.js" id="details-module" blocking="render"></script>
+       без зображення (ЛР18). Якщо сторінку відкрито напряму, атрибут знімає скрипт на початку body -->
+  <script type="module" src="/src/details-page.ts" id="details-module" blocking="render"></script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/feedback.ts"></script>
+</head>
+<body class="layout">
+  <!-- На початку body, а не в head: Vite ставить зібраний модуль останнім у head -->
   <script>
     if (!document.referrer.startsWith(location.origin)) {
       document.getElementById('details-module').removeAttribute('blocking');
     }
   </script>
-  <link rel="stylesheet" href="css/main.css">
-  <!-- Найбільший елемент сторінки залежить від даних, а запит даних - від усіх цих модулів.
-       Без переліку браузер знаходив би їх ланцюжком із чотирьох рівнів. Після зміни імпортів перелік треба оновити -->
-  <link rel="modulepreload" href="js/actions.js">
-  <link rel="modulepreload" href="js/config.js">
-  <link rel="modulepreload" href="js/create-service.js">
-  <link rel="modulepreload" href="js/details.js">
-  <link rel="modulepreload" href="js/details-loader.js">
-  <link rel="modulepreload" href="js/details-view.js">
-  <link rel="modulepreload" href="js/load-state.js">
-  <link rel="modulepreload" href="js/dom.js">
-  <link rel="modulepreload" href="js/errors.js">
-  <link rel="modulepreload" href="js/notice.js">
-  <link rel="modulepreload" href="js/comments-data.js">
-  <link rel="modulepreload" href="js/data.js">
-  <link rel="modulepreload" href="js/http-service.js">
-  <link rel="modulepreload" href="js/mock-service.js">
-  <link rel="modulepreload" href="js/retry.js">
-  <link rel="modulepreload" href="js/format.js">
-  <link rel="modulepreload" href="js/images.js">
-  <link rel="modulepreload" href="js/page-meta.js">
-  <link rel="modulepreload" href="js/structured-data.js">
-  <link rel="modulepreload" href="js/details-sections.js">
-  <link rel="modulepreload" href="js/catalog-query.js">
-  <link rel="modulepreload" href="js/collection.js">
-  <link rel="modulepreload" href="js/parse.js">
-  <link rel="modulepreload" href="js/types/catalog-query.js">
-  <link rel="modulepreload" href="js/types/exercise.js">
-  <link rel="modulepreload" href="js/delay.js">
-  <link rel="modulepreload" href="js/paginate.js">
-  <link rel="modulepreload" href="js/latest-request.js">
-  <link rel="modulepreload" href="js/card.js">
-  <link rel="modulepreload" href="js/motion.js">
-  <link rel="modulepreload" href="js/shared-image.js">
-  <link rel="modulepreload" href="js/guards.js">
-  <script type="module" src="js/feedback.js"></script>
-</head>
-<body class="layout">
   <a class="skip-link" href="#main-content">Перейти до змісту</a>
 
-  <header id="site-header" class="site-header">
-    <p class="site-header__brand"><strong>Силовий Атлет</strong> <span class="site-header__author">- проєкт студента групи ІН-42 Бруяки Віталія Віталійовича</span></p>
-    <button class="site-header__menu-button button button--secondary" type="button" popovertarget="main-nav">Меню</button>
-    <nav id="main-nav" class="site-nav" popover aria-label="Основна навігація">
-      <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="index.html">Каталог вправ</a></li>
-        <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
-      </ul>
-    </nav>
-    <form class="site-header__search search" action="index.html" method="get" role="search">
-      <label class="search__label" for="site-search">Пошук вправи</label>
-      <input class="search__input form__control" type="search" id="site-search" name="q" placeholder="Наприклад, присідання">
-      <button class="button button--primary" type="submit">Знайти</button>
-    </form>
-  </header>
+  <!-- include: site-header.html -->
 
   <main id="main-content" class="page page--text page--details page--dynamic" tabindex="-1">
     <div class="details__main">
@@ -352,21 +305,7 @@
     <p class="back-link" id="back-bottom" hidden><a href="index.html">&larr; Повернутися до повного каталогу вправ</a></p>
   </main>
 
-  <footer id="contacts" class="site-footer">
-    <p class="site-footer__title"><strong>Контактна інформація:</strong></p>
-    <address class="site-footer__address">
-      Розробник: Бруяка Віталій Віталійович (група ІН-42)<br>
-      Електронна пошта: <a href="mailto:bruyaka2076@gmail.com">bruyaka2076@gmail.com</a><br>
-      GitHub: <a href="https://github.com/xaitex" target="_blank" rel="noopener noreferrer">github.com/xaitex</a><br>
-      Сумський державний університет, м. Суми, Україна
-    </address>
-    <nav class="site-footer__nav" aria-label="Службові посилання">
-      <ul class="site-footer__list">
-        <li><a class="site-footer__link" href="admin.html">Адміністрування</a></li>
-      </ul>
-    </nav>
-    <p class="site-footer__copy"><small>&copy; <time datetime="2026">2026</time> — Силовий Атлет. Навчальний проєкт.</small></p>
-  </footer>
+  <!-- include: site-footer.html -->
 
 </body>
 </html>

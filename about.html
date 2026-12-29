@@ -6,28 +6,14 @@
   <title>Про проєкт – Силовий Атлет</title>
   <meta name="description" content="Інформація про довідник силових вправ Силовий Атлет: інструкція користувача, відеоогляд техніки, часті запитання та контакти розробника.">
   <link rel="canonical" href="https://xaitex.github.io/lab-19-KT/about.html">
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body class="layout">
   <a class="skip-link" href="#main-content">Перейти до змісту</a>
 
-  <header id="site-header" class="site-header">
-    <p class="site-header__brand"><strong>Силовий Атлет</strong> <span class="site-header__author">- проєкт студента групи ІН-42 Бруяки Віталія Віталійовича</span></p>
-    <button class="site-header__menu-button button button--secondary" type="button" popovertarget="main-nav">Меню</button>
-    <nav id="main-nav" class="site-nav" popover aria-label="Основна навігація">
-      <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="index.html">Каталог вправ</a></li>
-        <li><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
-      </ul>
-    </nav>
-    <form class="site-header__search search" action="index.html" method="get" role="search">
-      <label class="search__label" for="site-search">Пошук вправи</label>
-      <input class="search__input form__control" type="search" id="site-search" name="q" placeholder="Наприклад, присідання">
-      <button class="button button--primary" type="submit">Знайти</button>
-    </form>
-  </header>
+  <!-- include: site-header.html -->
 
   <main id="main-content" class="page page--text" tabindex="-1">
     <h1>Про проєкт «Силовий Атлет»</h1>
@@ -76,10 +62,10 @@
           width="360"
           height="640"
           preload="metadata"
-          poster="media/technique-poster.jpg">
-          <source src="media/technique-720.webm" type="video/webm">
-          <source src="media/technique-720.mp4" type="video/mp4">
-          <track kind="captions" src="media/captions.uk.vtt" srclang="uk" label="Українська" default>
+          poster="/media/technique-poster.jpg">
+          <source src="/media/technique-720.webm" type="video/webm">
+          <source src="/media/technique-720.mp4" type="video/mp4">
+          <track kind="captions" src="/media/captions.uk.vtt" srclang="uk" label="Українська" default>
           <p>
             Ваш браузер не підтримує вбудоване відтворення HTML5-відео. Ви можете
             <a href="media/technique-720.mp4">завантажити відеофайл у форматі MP4</a> на свій пристрій.
@@ -109,21 +95,7 @@
     </section>
   </main>
 
-  <footer id="contacts" class="site-footer">
-    <p class="site-footer__title"><strong>Контактна інформація:</strong></p>
-    <address class="site-footer__address">
-      Розробник: Бруяка Віталій Віталійович (група ІН-42)<br>
-      Електронна пошта: <a href="mailto:bruyaka2076@gmail.com">bruyaka2076@gmail.com</a><br>
-      GitHub: <a href="https://github.com/xaitex" target="_blank" rel="noopener noreferrer">github.com/xaitex</a><br>
-      Сумський державний університет, м. Суми, Україна
-    </address>
-    <nav class="site-footer__nav" aria-label="Службові посилання">
-      <ul class="site-footer__list">
-        <li><a class="site-footer__link" href="admin.html">Адміністрування</a></li>
-      </ul>
-    </nav>
-    <p class="site-footer__copy"><small>&copy; <time datetime="2026">2026</time> — Силовий Атлет. Навчальний проєкт.</small></p>
-  </footer>
+  <!-- include: site-footer.html -->
 
 </body>
 </html>
