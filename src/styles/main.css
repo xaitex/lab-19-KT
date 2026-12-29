@@ -29,7 +29,7 @@
 /* ---------- Токени дизайну ---------- */
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: light dark;   /* «як у системі»; вибрану тему ставить атрибут data-theme нижче */
 
     /* Кольори: light-dark(світла тема, темна тема). Працює завдяки color-scheme: light dark вище;
        контраст перевірено за WCAG 2.2, у дужках - світла / темна тема */
@@ -98,6 +98,15 @@
     --stagger-step: 40ms;      /* затримка між сусідніми картками */
     --press-scale: 0.97;       /* наскільки кнопка «втискається» під час натискання */
     --lift: -0.125rem;         /* наскільки картка піднімається під час наведення */
+  }
+
+  /* Обрана тема (ЛР19): light-dark() бере значення за color-scheme, тож решта токенів не змінюється */
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   /* Зменшений рух: єдине місце, де вимикаються всі переходи й анімації на токенах.
@@ -2174,6 +2183,36 @@
 
 /* ---------- Стан користувача (ЛР19): тема, рекорд, повідомлення сховища ---------- */
 @layer components {
+  /* Той самий перемикач з рухомим індикатором, але завжди в один ряд і на темному тлі шапки */
+  .theme-switch {
+    --color-surface: transparent;
+    --color-surface-alt: rgb(255 255 255 / 0.12);
+    --color-on-accent: #14171f;   /* на --color-header-accent 7.7:1 */
+    flex: 1 1 100%;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .theme-switch .level-switch {
+    --columns: 3;
+    --rows: 1;
+    --level-color: var(--color-header-accent);
+  }
+
+  .theme-switch .level-switch__option {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  @media (width >= 40rem) {
+    .theme-switch {
+      flex: 0 1 21rem;
+    }
+  }
+
   /* Порожня жива область не займає рядка шапки (див. .form-status) */
   .site-header__status {
     flex: 1 1 100%;
@@ -2213,6 +2252,12 @@
 
   .my-marks .form-status {
     margin-block-start: var(--space-m);
+  }
+
+  @media (scripting: none) {
+    .theme-switch {
+      display: none;
+    }
   }
 }
 
