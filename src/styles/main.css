@@ -2427,11 +2427,12 @@
 
 /* ---------- Поява карток (ЛР18) ---------- */
 @layer components {
-  /* Картки каталогу й схожих вправ з'являються одна за одною. Номер --index встановлює createCard.
+  /* Картки каталогу з'являються одна за одною. Номер --index встановлює createCard. Схожі вправи
+     на сторінці деталей лежать нижче першого екрана: їхньої появи однаково не видно.
      both: під час затримки картка вже має стиль першого кадру, інакше вона блимнула б.
      Анімується <li>, а наведення рухає вкладений .card, тож вони не заважають одне одному.
      data-kept має картка, що вже була на сторінці: її переміщення показує View Transition */
-  .catalog__item:not(.skeleton, [data-kept]) {
+  .catalog__item:not(.skeleton, [data-kept], .related__list > *) {
     animation: card-in var(--duration-normal) var(--ease-out) both;
     animation-delay: calc(var(--index, 0) * var(--stagger-step));
   }
