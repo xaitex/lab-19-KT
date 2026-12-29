@@ -1,0 +1,20 @@
+{
+  "name": "strength-athlete-catalog",
+  "version": "1.0.0",
+  "description": "Каталог силових вправ «Силовий Атлет» (КТ, ЛР19)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "checks": "tsc && node js/checks.js",
+    "preapi": "node -e \"const fs = require('node:fs'); fs.existsSync('api/db.json') || fs.copyFileSync('api/db.seed.json', 'api/db.json')\"",
+    "api": "json-server api/db.json --port 3000",
+    "api:reset": "node -e \"const fs = require('node:fs'); fs.writeFileSync('api/db.json', fs.readFileSync('api/db.seed.json'))\""
+  },
+  "devDependencies": {
+    "json-server": "1.0.0-beta.15",
+    "typescript": "^7.0.2"
+  }
+}

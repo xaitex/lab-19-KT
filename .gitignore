@@ -1,0 +1,4 @@
+media/technique.mp4
+node_modules/
+# робочі дані json-server: змінюються під час роботи, початкові - в api/db.seed.json
+api/db.json
