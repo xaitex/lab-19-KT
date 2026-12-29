@@ -4,7 +4,6 @@ import { htmlPartials, renderBlockingModule } from './html-partials.js';
 
 export default defineConfig({
   // Сайт живе в підкаталозі /lab-19-KT/: відносні адреси працюють з будь-якого каталогу
-  base: './',
   plugins: [
     htmlPartials(resolve(import.meta.dirname, 'partials')),
     renderBlockingModule('details.html', 'details-module'),
