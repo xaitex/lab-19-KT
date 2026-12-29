@@ -1,3 +1,5 @@
+// @vitest-environment node
+// DOM тут не потрібен, а в jsdom AbortSignal належить Node.js, а DOMException - jsdom: instanceof не збігся б
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { delay } from '../src/delay.js';
 

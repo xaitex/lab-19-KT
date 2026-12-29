@@ -1,3 +1,5 @@
+// @vitest-environment node
+// DOM тут не потрібен, а в jsdom AbortSignal належить Node.js, а DOMException - jsdom: instanceof не збігся б
 import { expect, it } from 'vitest';
 import { createLatestRequest, withTimeout } from '../src/latest-request.js';
 
