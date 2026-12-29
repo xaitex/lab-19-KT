@@ -20,7 +20,11 @@ export function checkThemeOption(group: HTMLElement, theme: Theme): void {
   }
 }
 
-export function initThemeSwitch(group: HTMLElement, storage: Storage | null, onSave: (saved: boolean) => void): void {
+export function initThemeSwitch(
+  group: HTMLElement,
+  storage: Storage | null,
+  onSave: (saved: boolean) => void,
+): void {
   const root = group.ownerDocument.documentElement;
   const show = (): void => {
     const theme = loadTheme(storage);

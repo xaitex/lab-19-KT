@@ -7,7 +7,8 @@ import { initThemeSwitch } from './theme.js';
 import { createUserState } from './user-state.js';
 import type { UserState } from './user-state.js';
 
-export const NOT_SAVED_MESSAGE = 'Браузер не дозволив зберегти вибір: він діятиме до закриття цієї сторінки.';
+export const NOT_SAVED_MESSAGE =
+  'Браузер не дозволив зберегти вибір: він діятиме до закриття цієї сторінки.';
 
 export function initHeader(): UserState {
   const storage = getStorage('localStorage');

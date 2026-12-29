@@ -15,7 +15,12 @@ import { clearStatus, setPending, showStatus } from './form-state.js';
 import { toNewExercise } from './item-draft.js';
 import { describeError } from './load-state.js';
 import { withNotice } from './notice.js';
-import { isDifficultyRadio, openDescription, readSelectedLevel, updateDescriptionRequirement } from './description-requirement.js';
+import {
+  isDifficultyRadio,
+  openDescription,
+  readSelectedLevel,
+  updateDescriptionRequirement,
+} from './description-requirement.js';
 import type { DescriptionView } from './description-requirement.js';
 import type { ValidationContext } from './types/validation.js';
 import type { Exercise, NewExercise } from './types/exercise.js';
@@ -34,7 +39,10 @@ const description: DescriptionView = {
 const loadStatus = requireElement('#admin-status', HTMLParagraphElement);
 const formStatus = requireElement('#form-status', HTMLParagraphElement);
 const submitButton = requireElement('button[type="submit"]', HTMLButtonElement, form);
-const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
+const service = createService(
+  readDataSource(new URL(window.location.href)),
+  window.location.search,
+);
 
 // Каталог з сервісу - для таблиці й правил унікальності назви й коду.
 // Поки його немає, форму надіслати не можна
@@ -49,7 +57,8 @@ async function loadExercises(): Promise<void> {
     loadStatus.textContent = '';
     submitButton.disabled = false;
   } catch (error) {
-    loadStatus.textContent = 'Не вдалося завантажити каталог: без нього не можна перевірити унікальність назви й коду. Оновіть сторінку.';
+    loadStatus.textContent =
+      'Не вдалося завантажити каталог: без нього не можна перевірити унікальність назви й коду. Оновіть сторінку.';
     console.error(error);
   } finally {
     table.removeAttribute('aria-busy');
@@ -77,7 +86,7 @@ async function createExercise(item: NewExercise): Promise<void> {
     setPending(form, false);
   }
   if (!created) {
-    submitButton.focus();   // вимкнена кнопка втратила фокус
+    submitButton.focus(); // вимкнена кнопка втратила фокус
   }
 }
 
@@ -93,7 +102,11 @@ function getContext(): ValidationContext {
 }
 
 const validation = createFormValidation({
-  form, rules: EXERCISE_RULE_MAP, getContext, summary, dependents: EXERCISE_DEPENDENTS_MAP,
+  form,
+  rules: EXERCISE_RULE_MAP,
+  getContext,
+  summary,
+  dependents: EXERCISE_DEPENDENTS_MAP,
 });
 
 // Без JavaScript атрибута novalidate немає і форму перевіряє браузер

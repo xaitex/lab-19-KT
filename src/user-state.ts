@@ -1,7 +1,14 @@
 // Вибране й особисті рекорди поточної сторінки (ЛР19): копія в пам'яті, запис у сховище й оновлення,
 // коли їх змінила інша вкладка. DOM тут немає: сторінки підписуються на зміни й малюють самі
 import {
-  FAVORITES_KEY, loadFavorites, loadRecords, RECORDS_KEY, saveFavorites, saveRecords, setRecord, toggleId,
+  FAVORITES_KEY,
+  loadFavorites,
+  loadRecords,
+  RECORDS_KEY,
+  saveFavorites,
+  saveRecords,
+  setRecord,
+  toggleId,
 } from './storage.js';
 import type { Records } from './storage.js';
 
@@ -25,13 +32,16 @@ export interface UserState {
   readonly favorites: ReadonlySet<string>;
   readonly records: Records;
   toggleFavorite(id: string): void;
-  setRecord(id: string, reps: number | null): boolean;   // false - записати не вдалося
-  forget(id: string): void;                              // вправу видалено з каталогу
-  subscribe(listener: () => void): void;                 // виклик одразу й після кожної зміни
+  setRecord(id: string, reps: number | null): boolean; // false - записати не вдалося
+  forget(id: string): void; // вправу видалено з каталогу
+  subscribe(listener: () => void): void; // виклик одразу й після кожної зміни
 }
 
 // onSave отримує результат кожного запису. Якщо записати не вдалося, вибір діє до закриття сторінки
-export function createUserState(storage: Storage | null, onSave: (saved: boolean) => void): UserState {
+export function createUserState(
+  storage: Storage | null,
+  onSave: (saved: boolean) => void,
+): UserState {
   let favorites = loadFavorites(storage);
   let records = loadRecords(storage);
   const listeners: (() => void)[] = [];

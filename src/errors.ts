@@ -24,7 +24,9 @@ export class NotFoundError extends ServiceError {
 // Скасування (abort() без причини) дає DOMException з ім'ям AbortError,
 // сигнал AbortSignal.timeout - DOMException з ім'ям TimeoutError
 export function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && (error.name === 'AbortError' || error.name === 'TimeoutError');
+  return (
+    error instanceof DOMException && (error.name === 'AbortError' || error.name === 'TimeoutError')
+  );
 }
 
 export function isTimeoutError(error: unknown): boolean {
@@ -49,7 +51,7 @@ export class HttpError extends ServiceError {
 // Вихідний TypeError від fetch зберігається в cause
 export class NetworkError extends ServiceError {
   constructor(options?: ErrorOptions) {
-    super('Немає з\'єднання із сервером', options);
+    super("Немає з'єднання із сервером", options);
     this.name = 'NetworkError';
   }
 }

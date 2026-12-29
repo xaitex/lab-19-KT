@@ -12,8 +12,9 @@ import { withRetry } from './retry.js';
 // search - рядок запиту адреси сторінки: режим налагодження імітації (?delay=500&failureRate=0.5).
 // Обидва джерела обгорнуто withRetry: кожна спроба має тайм-аут, тимчасові збої API повторюються
 export function createService(source: DataSource, search: string = ''): ExerciseService {
-  const service = source === 'api'
-    ? createHttpService(API_BASE_URL)
-    : createMockService(exercises, comments, readMockOptions(search));
+  const service =
+    source === 'api'
+      ? createHttpService(API_BASE_URL)
+      : createMockService(exercises, comments, readMockOptions(search));
   return withRetry(service);
 }

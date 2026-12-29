@@ -12,7 +12,7 @@ export type LoadState<T> =
 
 export interface ErrorInfo {
   message: string;
-  canRetry: boolean;   // чи має сенс кнопка «Спробувати ще раз»
+  canRetry: boolean; // чи має сенс кнопка «Спробувати ще раз»
 }
 
 // Зрозуміле повідомлення для користувача; технічний текст помилки - лише в консолі
@@ -21,7 +21,7 @@ export function describeError(error: unknown): ErrorInfo {
     return { message: 'Вправу не знайдено.', canRetry: false };
   }
   if (error instanceof NetworkError) {
-    return { message: 'Немає з\'єднання із сервером. Перевірте мережу.', canRetry: true };
+    return { message: "Немає з'єднання із сервером. Перевірте мережу.", canRetry: true };
   }
   if (isTimeoutError(error)) {
     return { message: 'Сервер не відповідає. Спробуйте ще раз трохи згодом.', canRetry: true };
@@ -30,7 +30,10 @@ export function describeError(error: unknown): ErrorInfo {
     return { message: 'Сервер тимчасово недоступний.', canRetry: true };
   }
   if (error instanceof HttpError) {
-    return { message: 'Сервер відхилив запит. Оновіть сторінку або поверніться до каталогу.', canRetry: false };
+    return {
+      message: 'Сервер відхилив запит. Оновіть сторінку або поверніться до каталогу.',
+      canRetry: false,
+    };
   }
   if (error instanceof ParseError) {
     return { message: 'Сервер повернув некоректні дані.', canRetry: false };

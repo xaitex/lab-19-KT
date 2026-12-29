@@ -6,9 +6,20 @@ import { formatNumber, pluralize } from './format.js';
 import type { PluralForms } from './format.js';
 import type { Exercise, NewExercise } from './types/exercise.js';
 import type { Feedback } from './types/feedback.js';
-import type { DependentsMap, FeedbackContext, RuleMap, ValidationContext, Validator } from './types/validation.js';
+import type {
+  DependentsMap,
+  FeedbackContext,
+  RuleMap,
+  ValidationContext,
+  Validator,
+} from './types/validation.js';
 
-const SYMBOL_FORMS: PluralForms = { one: 'символ', few: 'символи', many: 'символів', other: 'символу' };
+const SYMBOL_FORMS: PluralForms = {
+  one: 'символ',
+  few: 'символи',
+  many: 'символів',
+  other: 'символу',
+};
 
 // Нормалізація тексту: пробіли на краях прибираються, кілька пробілів поспіль стають одним
 export function normalizeText(text: string): string {
@@ -37,9 +48,15 @@ export function minTrimmedLength(min: number): Validator<unknown> {
 // ---------- Унікальність (context.items, context.currentId) ----------
 
 // Позиція, що редагується (context.currentId), не вважається дублікатом сама себе
-function findDuplicate(value: string, context: ValidationContext, field: 'title' | 'code'): Exercise | undefined {
+function findDuplicate(
+  value: string,
+  context: ValidationContext,
+  field: 'title' | 'code',
+): Exercise | undefined {
   const needle = comparable(value);
-  return context.items.find((item) => item.id !== context.currentId && comparable(item[field]) === needle);
+  return context.items.find(
+    (item) => item.id !== context.currentId && comparable(item[field]) === needle,
+  );
 }
 
 export function validateTitleUnique(value: string, context: ValidationContext): string {
@@ -47,7 +64,9 @@ export function validateTitleUnique(value: string, context: ValidationContext): 
     return '';
   }
   const duplicate = findDuplicate(value, context, 'title');
-  return duplicate === undefined ? '' : `Вправа з такою назвою вже є в каталозі (код ${duplicate.code})`;
+  return duplicate === undefined
+    ? ''
+    : `Вправа з такою назвою вже є в каталозі (код ${duplicate.code})`;
 }
 
 export function validateCodeUnique(value: string, context: ValidationContext): string {
@@ -62,7 +81,9 @@ export function validateCodeUnique(value: string, context: ValidationContext): s
 
 // Рядки в цих форматах порівнюються як рядки: абетковий порядок збігається з хронологічним
 export function validateNotInFuture(value: string, context: ValidationContext): string {
-  return value !== '' && value > context.today ? 'Дата затвердження не може бути в майбутньому' : '';
+  return value !== '' && value > context.today
+    ? 'Дата затвердження не може бути в майбутньому'
+    : '';
 }
 
 // Дата тренування: сьогодні або пізніше (рядки РРРР-ММ-ДД порівнюються як дати)
@@ -140,7 +161,9 @@ export const FEEDBACK_RULES = {
 } satisfies Partial<Record<keyof Feedback, readonly Validator<FeedbackContext>[]>>;
 
 // Об'єкти правил перетворюються на Map один раз під час завантаження модуля
-export const EXERCISE_RULE_MAP: RuleMap<ValidationContext> = new Map(Object.entries(EXERCISE_RULES));
+export const EXERCISE_RULE_MAP: RuleMap<ValidationContext> = new Map(
+  Object.entries(EXERCISE_RULES),
+);
 export const EXERCISE_DEPENDENTS_MAP: DependentsMap = new Map(Object.entries(EXERCISE_DEPENDENTS));
 export const FEEDBACK_RULE_MAP: RuleMap<FeedbackContext> = new Map(Object.entries(FEEDBACK_RULES));
 // Після зміни дати повторно перевіряється час: сьогоднішній час міг уже минути

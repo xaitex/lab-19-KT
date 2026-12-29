@@ -37,7 +37,10 @@ export function describeEmptyResult(state: CatalogQuery): string {
 // Порожній стан: окремий елемент списку без класу catalog__item, тож він не контейнер картки,
 // а правило grid-column: 1 / -1 з ЛР7 розтягує його на всю ширину.
 // resetFormId - id форми фільтрів: кнопка type="reset" з атрибутом form скидає її поза формою
-export function createEmptyState(message: string, resetFormId: string | null = null): HTMLLIElement {
+export function createEmptyState(
+  message: string,
+  resetFormId: string | null = null,
+): HTMLLIElement {
   const item = document.createElement('li');
   item.className = 'catalog__empty';
   const text = document.createElement('p');
@@ -75,17 +78,23 @@ export function renderCatalog(
     list.replaceChildren(createEmptyState(emptyMessage, resetFormId));
     return 0;
   }
-  const shown = new Map(Array.from(list.children, (child) => [child.querySelector('.card')?.id, child]));
-  list.replaceChildren(...items.map((item, index) => {
-    const card = createCard(item, template, index, index < FIRST_ROW_CARDS);
-    requireElement('.card__link', HTMLAnchorElement, card).replaceChildren(...createHighlightedText(item.title, query));
-    const kept = shown.get(`exercise-${item.id}`);
-    if (kept === undefined) {
-      return card;
-    }
-    kept.replaceChildren(...card.childNodes);
-    kept.setAttribute('data-kept', '');   // картка не нова: анімації появи не потребує
-    return kept;
-  }));
+  const shown = new Map(
+    Array.from(list.children, (child) => [child.querySelector('.card')?.id, child]),
+  );
+  list.replaceChildren(
+    ...items.map((item, index) => {
+      const card = createCard(item, template, index, index < FIRST_ROW_CARDS);
+      requireElement('.card__link', HTMLAnchorElement, card).replaceChildren(
+        ...createHighlightedText(item.title, query),
+      );
+      const kept = shown.get(`exercise-${item.id}`);
+      if (kept === undefined) {
+        return card;
+      }
+      kept.replaceChildren(...card.childNodes);
+      kept.setAttribute('data-kept', ''); // картка не нова: анімації появи не потребує
+      return kept;
+    }),
+  );
   return items.length;
 }

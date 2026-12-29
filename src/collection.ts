@@ -15,8 +15,10 @@ export function normalize(text: string): string {
 // needle - уже нормалізований запит: нормалізація виконується один раз на весь пошук.
 // Опису може не бути (null): тоді шукається лише в назві
 function matchesNeedle(item: Exercise, needle: string): boolean {
-  return normalize(item.title).includes(needle)
-    || (item.description !== null && normalize(item.description).includes(needle));
+  return (
+    normalize(item.title).includes(needle) ||
+    (item.description !== null && normalize(item.description).includes(needle))
+  );
 }
 
 export function matchesQuery(item: Exercise, query: string): boolean {
@@ -35,14 +37,20 @@ export function filterByQuery(items: readonly Exercise[], query: string): Exerci
 
 // ---------- Фільтри ----------
 
-export function filterByCategory(items: readonly Exercise[], category: MuscleGroup | 'all'): Exercise[] {
+export function filterByCategory(
+  items: readonly Exercise[],
+  category: MuscleGroup | 'all',
+): Exercise[] {
   if (category === 'all') {
     return [...items];
   }
   return items.filter((item) => item.category === category);
 }
 
-export function filterByDifficulty(items: readonly Exercise[], difficulty: Level | 'all'): Exercise[] {
+export function filterByDifficulty(
+  items: readonly Exercise[],
+  difficulty: Level | 'all',
+): Exercise[] {
   return difficulty === 'all' ? [...items] : items.filter((item) => item.difficulty === difficulty);
 }
 
@@ -120,13 +128,16 @@ export interface ExerciseStats {
 // тому функція сама повертає null, а відображення показує прочерк
 export function calculateStats(items: readonly Exercise[]): ExerciseStats {
   const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, available: 0 };
-  const acc = items.reduce((result, item) => ({
-    count: result.count + 1,
-    total: result.total + item.reps,
-    min: Math.min(result.min, item.reps),
-    max: Math.max(result.max, item.reps),
-    available: result.available + (item.available ? 1 : 0),
-  }), initial);
+  const acc = items.reduce(
+    (result, item) => ({
+      count: result.count + 1,
+      total: result.total + item.reps,
+      min: Math.min(result.min, item.reps),
+      max: Math.max(result.max, item.reps),
+      available: result.available + (item.available ? 1 : 0),
+    }),
+    initial,
+  );
 
   return {
     count: acc.count,
@@ -167,7 +178,10 @@ export function countByDifficulty(items: readonly Exercise[]): Record<Level, num
 // ---------- Пошук за ідентифікатором ----------
 
 // Узагальнена функція: підходить для будь-якого масиву об'єктів із рядковим id
-export function findById<T extends { readonly id: string }>(items: readonly T[], id: string): T | undefined {
+export function findById<T extends { readonly id: string }>(
+  items: readonly T[],
+  id: string,
+): T | undefined {
   return items.find((item) => item.id === id);
 }
 
@@ -181,13 +195,10 @@ export function parseId(rawId: string | null): string | null {
 // Розрізнюване об'єднання за полем status: у гілці 'not-found' поля item немає,
 // а id - сире значення з адреси для повідомлення (null - параметра немає)
 export type LookupResult =
-  | { status: 'found'; item: Exercise }
-  | { status: 'not-found'; id: string | null };
+  { status: 'found'; item: Exercise } | { status: 'not-found'; id: string | null };
 
 export function lookupItem(items: readonly Exercise[], rawId: string | null): LookupResult {
   const id = parseId(rawId);
   const item = id === null ? undefined : findById(items, id);
-  return item === undefined
-    ? { status: 'not-found', id: rawId }
-    : { status: 'found', item };
+  return item === undefined ? { status: 'not-found', id: rawId } : { status: 'found', item };
 }

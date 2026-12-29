@@ -8,8 +8,7 @@ import type { Exercise, ExerciseDraft } from './types/exercise.js';
 // Розрізнюване об'єднання: код, що викликає formDataToItem, не може звернутися до item,
 // не перевіривши ok. Варіант помилки називає поле моделі
 export type ParseResult =
-  | { ok: true; item: ExerciseDraft }
-  | { ok: false; field: keyof ExerciseDraft };
+  { ok: true; item: ExerciseDraft } | { ok: false; field: keyof ExerciseDraft };
 
 // Необов'язковий текст: після нормалізації порожній рядок стає null, а не ''
 function optionalText(data: FormData, name: string): string | null {
@@ -75,7 +74,18 @@ export function describeParseError(field: keyof ExerciseDraft): string {
 }
 
 // Поля моделі, які є у формі вправи
-const FORM_FIELDS = ['id', 'title', 'code', 'category', 'difficulty', 'sets', 'reps', 'addedAt', 'description', 'isBase'] as const satisfies readonly (keyof Exercise)[];
+const FORM_FIELDS = [
+  'id',
+  'title',
+  'code',
+  'category',
+  'difficulty',
+  'sets',
+  'reps',
+  'addedAt',
+  'description',
+  'isBase',
+] as const satisfies readonly (keyof Exercise)[];
 
 // Встановлює властивості полів (а не атрибути), тобто поточні значення.
 // namedItem повертає RadioNodeList для групи перемикачів, Element для окремого поля або null
@@ -84,7 +94,7 @@ export function fillForm(form: HTMLFormElement, item: Exercise): void {
     const element = form.elements.namedItem(name);
     const value = item[name];
     if (element instanceof RadioNodeList) {
-      element.value = String(value);   // обирає перемикач із таким value
+      element.value = String(value); // обирає перемикач із таким value
     } else if (element instanceof HTMLInputElement && element.type === 'checkbox') {
       element.checked = value === true;
     } else if (element !== null && isFormField(element)) {

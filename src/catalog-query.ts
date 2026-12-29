@@ -35,7 +35,10 @@ export function readCatalogQuery(params: URLSearchParams): CatalogQuery {
 
 // Рядок параметрів для адреси. Значення за замовчуванням не записуються: початковий стан -
 // порожній рядок. Сторонні параметри з current (?source=mock, ?delay=500) зберігаються
-export function writeCatalogQuery(query: CatalogQuery, current: URLSearchParams = new URLSearchParams()): string {
+export function writeCatalogQuery(
+  query: CatalogQuery,
+  current: URLSearchParams = new URLSearchParams(),
+): string {
   const params = new URLSearchParams(current);
   const write = (name: string, value: string, initial: string): void => {
     if (value === initial) {
@@ -82,10 +85,7 @@ export function buildWhere(query: CatalogQuery): Record<string, unknown> | null 
   }
   const needle = normalize(query.query);
   if (needle !== '') {
-    where.or = [
-      { title: { contains: needle } },
-      { description: { contains: needle } },
-    ];
+    where.or = [{ title: { contains: needle } }, { description: { contains: needle } }];
   }
   return Object.keys(where).length === 0 ? null : where;
 }

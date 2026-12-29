@@ -20,52 +20,64 @@ function isArrayOf<T>(value: unknown, isItem: (item: unknown) => item is T): val
 }
 
 const isString = (value: unknown): value is string => typeof value === 'string';
-const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
+const isNumber = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value);
 const isInteger = (value: unknown): value is number => Number.isInteger(value);
-const isIsoDate = (value: unknown): value is string => isString(value) && /^\d{4}-\d{2}-\d{2}$/.test(value);
+const isIsoDate = (value: unknown): value is string =>
+  isString(value) && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 export function isProgramLevel(value: unknown): value is ProgramLevel {
-  return isRecord(value)
-    && isString(value.level)
-    && isInteger(value.sets)
-    && isInteger(value.repsFrom)
-    && isInteger(value.repsTo)
-    && isNumber(value.intensityFrom)
-    && isNumber(value.intensityTo)
-    && isNumber(value.restMinutes);
+  return (
+    isRecord(value) &&
+    isString(value.level) &&
+    isInteger(value.sets) &&
+    isInteger(value.repsFrom) &&
+    isInteger(value.repsTo) &&
+    isNumber(value.intensityFrom) &&
+    isNumber(value.intensityTo) &&
+    isNumber(value.restMinutes)
+  );
 }
 
 // Перевіряє всі поля моделі вправи, зокрема вкладені масиви biomechanics і programLevels
 export function isExercise(value: unknown): value is Exercise {
-  return isRecord(value)
-    && isString(value.id)
-    && isString(value.title)
-    && isString(value.code)
-    && isString(value.category) && isMuscleGroup(value.category)
-    && isString(value.difficulty) && isLevel(value.difficulty)
-    && isInteger(value.reps)
-    && isInteger(value.sets)
-    && isIsoDate(value.addedAt)
-    && isString(value.image)
-    && isString(value.imageAlt)
-    && isString(value.imageCaption)
-    && (value.description === null || isString(value.description))
-    && isArrayOf(value.biomechanics, isString)
-    && isString(value.muscles)
-    && isString(value.equipment)
-    && typeof value.isBase === 'boolean'
-    && typeof value.available === 'boolean'
-    && isArrayOf(value.programLevels, isProgramLevel);
+  return (
+    isRecord(value) &&
+    isString(value.id) &&
+    isString(value.title) &&
+    isString(value.code) &&
+    isString(value.category) &&
+    isMuscleGroup(value.category) &&
+    isString(value.difficulty) &&
+    isLevel(value.difficulty) &&
+    isInteger(value.reps) &&
+    isInteger(value.sets) &&
+    isIsoDate(value.addedAt) &&
+    isString(value.image) &&
+    isString(value.imageAlt) &&
+    isString(value.imageCaption) &&
+    (value.description === null || isString(value.description)) &&
+    isArrayOf(value.biomechanics, isString) &&
+    isString(value.muscles) &&
+    isString(value.equipment) &&
+    typeof value.isBase === 'boolean' &&
+    typeof value.available === 'boolean' &&
+    isArrayOf(value.programLevels, isProgramLevel)
+  );
 }
 
 export function isComment(value: unknown): value is ExerciseComment {
-  return isRecord(value)
-    && isString(value.id)
-    && isString(value.exerciseId)
-    && isString(value.author)
-    && isInteger(value.rating) && value.rating >= 1 && value.rating <= 5
-    && isString(value.text)
-    && isIsoDate(value.createdAt);
+  return (
+    isRecord(value) &&
+    isString(value.id) &&
+    isString(value.exerciseId) &&
+    isString(value.author) &&
+    isInteger(value.rating) &&
+    value.rating >= 1 &&
+    value.rating <= 5 &&
+    isString(value.text) &&
+    isIsoDate(value.createdAt)
+  );
 }
 
 // Синтаксично некоректний JSON - збій сервісу; вихідна помилка зберігається в cause
@@ -109,18 +121,23 @@ interface PageResponse {
 }
 
 export function isPageResponse(value: unknown): value is PageResponse {
-  return isRecord(value)
-    && isInteger(value.first)
-    && (value.prev === null || isInteger(value.prev))
-    && isInteger(value.pages)
-    && isInteger(value.items)
-    && Array.isArray(value.data);
+  return (
+    isRecord(value) &&
+    isInteger(value.first) &&
+    (value.prev === null || isInteger(value.prev)) &&
+    isInteger(value.pages) &&
+    isInteger(value.items) &&
+    Array.isArray(value.data)
+  );
 }
 
 // Номера поточної сторінки у відповіді немає: він на одиницю більший за prev, а на першій
 // сторінці prev - null. Некоректні елементи відкидаються, але total їх враховує:
 // це лічильник сервера. null - відповідь не є сторінкою
-export function parsePageResponse<T>(value: unknown, isItem: (item: unknown) => item is T): Page<T> | null {
+export function parsePageResponse<T>(
+  value: unknown,
+  isItem: (item: unknown) => item is T,
+): Page<T> | null {
   if (!isPageResponse(value)) {
     return null;
   }

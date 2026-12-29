@@ -28,7 +28,10 @@ import type { MarksView } from './user-marks.js';
 // і Chrome відхиляє перехід. Читання обчисленого стилю змушує застосувати її зараз
 getComputedStyle(document.documentElement).getPropertyValue('view-transition-name');
 
-const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
+const service = createService(
+  readDataSource(new URL(window.location.href)),
+  window.location.search,
+);
 
 const page: DetailsPage = {
   heading: requireElement('#details-title', HTMLHeadingElement),
@@ -95,7 +98,7 @@ function saveRecord(reps: number | null): void {
   if (itemId !== null) {
     const saved = user.setRecord(itemId, reps);
     const message = reps === null ? 'Рекорд вилучено.' : `${formatRecord(reps)}. Збережено.`;
-    recordStatus.textContent = saved ? message : '';   // про невдачу повідомляє шапка
+    recordStatus.textContent = saved ? message : ''; // про невдачу повідомляє шапка
   }
 }
 

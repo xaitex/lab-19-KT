@@ -18,7 +18,11 @@ function createStatItem(term: string, value: string): HTMLDivElement {
 }
 
 // Плитки в порядку переліку з модуля типів; Record гарантує лічильник для кожного ключа
-function createCountItems<K extends string>(keys: readonly K[], counts: Record<K, number>, label: (key: K) => string): HTMLDivElement[] {
+function createCountItems<K extends string>(
+  keys: readonly K[],
+  counts: Record<K, number>,
+  label: (key: K) => string,
+): HTMLDivElement[] {
   return keys.map((key) => createStatItem(label(key), formatNumber(counts[key])));
 }
 
@@ -39,8 +43,10 @@ export function renderStats(
     createStatItem('Найбільший обсяг', formatStat(stats.max)),
     createStatItem('Доступні в програмі', formatNumber(stats.available)),
   );
-  requireElement('[data-stats="categories"]', HTMLDListElement, panel)
-    .replaceChildren(...createCountItems(MUSCLE_GROUPS, byCategory, categoryLabel));
-  requireElement('[data-stats="levels"]', HTMLDListElement, panel)
-    .replaceChildren(...createCountItems(LEVELS, byDifficulty, levelLabel));
+  requireElement('[data-stats="categories"]', HTMLDListElement, panel).replaceChildren(
+    ...createCountItems(MUSCLE_GROUPS, byCategory, categoryLabel),
+  );
+  requireElement('[data-stats="levels"]', HTMLDListElement, panel).replaceChildren(
+    ...createCountItems(LEVELS, byDifficulty, levelLabel),
+  );
 }

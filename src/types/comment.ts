@@ -4,7 +4,7 @@ export interface ExerciseComment {
   readonly id: string;
   exerciseId: string;
   author: string;
-  rating: number;      // 1-5
+  rating: number; // 1-5
   text: string;
-  createdAt: string;   // РРРР-ММ-ДД
+  createdAt: string; // РРРР-ММ-ДД
 }

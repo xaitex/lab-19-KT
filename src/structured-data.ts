@@ -2,7 +2,15 @@
 // Тип ExercisePlan (варіант 8): властивості repetitions, intensity і restPeriods збігаються
 // зі стовпцями таблиці програми, яку видно на сторінці
 import { SITE_URL } from './config.js';
-import { categoryLabel, buildDetailsUrl, formatIntensity, formatNumber, pluralize, MINUTE_FORMS, SET_FORMS } from './format.js';
+import {
+  categoryLabel,
+  buildDetailsUrl,
+  formatIntensity,
+  formatNumber,
+  pluralize,
+  MINUTE_FORMS,
+  SET_FORMS,
+} from './format.js';
 import { buildImagePath } from './images.js';
 import type { Exercise, ProgramLevel } from './types/exercise.js';
 
@@ -25,13 +33,16 @@ export function buildExerciseJsonLd(item: Exercise): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'ExercisePlan',
     name: item.title,
-    description: item.description ?? undefined,   // JSON.stringify пропускає undefined
+    description: item.description ?? undefined, // JSON.stringify пропускає undefined
     url: buildDetailsUrl(item.id, SITE_URL),
     image: new URL(buildImagePath(`${item.image}-wide`, 960), SITE_URL).href,
     inLanguage: 'uk',
     datePublished: item.addedAt,
     exerciseType: item.isBase ? 'Базова змагальна вправа' : 'Допоміжна силова вправа',
-    associatedAnatomy: { '@type': 'AnatomicalStructure', name: item.muscles === '' ? categoryLabel(item.category) : item.muscles },
+    associatedAnatomy: {
+      '@type': 'AnatomicalStructure',
+      name: item.muscles === '' ? categoryLabel(item.category) : item.muscles,
+    },
     repetitions: item.reps,
     hasPart: item.programLevels.map(buildLevelPlan),
   };

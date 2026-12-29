@@ -3,16 +3,22 @@
 import type { Level, MuscleGroup } from './exercise.js';
 
 // Значення option у списку «Сортувати»
-export const SORT_KEYS = ['title-asc', 'reps-asc', 'reps-desc', 'difficulty-asc', 'date-desc'] as const;
+export const SORT_KEYS = [
+  'title-asc',
+  'reps-asc',
+  'reps-desc',
+  'difficulty-asc',
+  'date-desc',
+] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
 export interface CatalogQuery {
   query: string;
   category: MuscleGroup | 'all';
-  difficulty: Level | 'all';    // варіант 8: фільтр за групою м'язів і рівнем одночасно
+  difficulty: Level | 'all'; // варіант 8: фільтр за групою м'язів і рівнем одночасно
   sort: SortKey;
   baseOnly: boolean;
-  page: number;                 // від 1
+  page: number; // від 1
 }
 
 // Збігається з початковими значеннями полів у розмітці index.html

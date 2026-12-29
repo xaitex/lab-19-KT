@@ -7,10 +7,21 @@ import type { FormField } from './form-fields.js';
 import { formatNumber, pluralize } from './format.js';
 import type { PluralForms } from './format.js';
 
-const SYMBOL_FORMS: PluralForms = { one: 'символ', few: 'символи', many: 'символів', other: 'символу' };
-const MINUTE_FORMS: PluralForms = { one: 'хвилина', few: 'хвилини', many: 'хвилин', other: 'хвилини' };
+const SYMBOL_FORMS: PluralForms = {
+  one: 'символ',
+  few: 'символи',
+  many: 'символів',
+  other: 'символу',
+};
+const MINUTE_FORMS: PluralForms = {
+  one: 'хвилина',
+  few: 'хвилини',
+  many: 'хвилин',
+  other: 'хвилини',
+};
 
-const isDateType = (field: FormField): boolean => field.type === 'date' || field.type === 'datetime-local';
+const isDateType = (field: FormField): boolean =>
+  field.type === 'date' || field.type === 'datetime-local';
 
 // '2024-01-01' -> '01.01.2024', '2026-12-07T08:00' -> '07.12.2026 08:00'
 export function formatBound(value: string): string {
@@ -55,7 +66,9 @@ function stepMessage(field: FormField): string {
     const minutes = Number(field.step) / 60;
     return `Оберіть час із кроком ${formatNumber(minutes)} ${pluralize(minutes, MINUTE_FORMS)}, наприклад 18:00 або 18:30`;
   }
-  return field.step === '1' || field.step === '' ? 'Введіть ціле число' : `Введіть число з кроком ${field.step}`;
+  return field.step === '1' || field.step === ''
+    ? 'Введіть ціле число'
+    : `Введіть число з кроком ${field.step}`;
 }
 
 function badInputMessage(field: FormField): string {
@@ -99,12 +112,25 @@ const NATIVE_CHECKS: readonly NativeCheck[] = [
   { flag: 'valueMissing', message: requiredMessage },
   {
     flag: 'typeMismatch',
-    message: (field) => (field.type === 'email' ? 'Введіть адресу у форматі name@example.com' : 'Введіть значення у правильному форматі'),
+    message: (field) =>
+      field.type === 'email'
+        ? 'Введіть адресу у форматі name@example.com'
+        : 'Введіть значення у правильному форматі',
   },
   // Формат пояснює атрибут data-pattern-message, бо сам шаблон користувачеві нічого не скаже
-  { flag: 'patternMismatch', message: (field) => field.dataset.patternMessage ?? 'Введіть значення у вказаному форматі' },
-  { flag: 'tooShort', message: (field) => `Введіть щонайменше ${symbols(lengthLimit(field, 'min'))} (зараз ${formatNumber(field.value.length)})` },
-  { flag: 'tooLong', message: (field) => `Введіть не більше ${symbols(lengthLimit(field, 'max'))}` },
+  {
+    flag: 'patternMismatch',
+    message: (field) => field.dataset.patternMessage ?? 'Введіть значення у вказаному форматі',
+  },
+  {
+    flag: 'tooShort',
+    message: (field) =>
+      `Введіть щонайменше ${symbols(lengthLimit(field, 'min'))} (зараз ${formatNumber(field.value.length)})`,
+  },
+  {
+    flag: 'tooLong',
+    message: (field) => `Введіть не більше ${symbols(lengthLimit(field, 'max'))}`,
+  },
   { flag: 'rangeUnderflow', message: (field) => rangeMessage(field, 'min') },
   { flag: 'rangeOverflow', message: (field) => rangeMessage(field, 'max') },
   { flag: 'stepMismatch', message: stepMessage },

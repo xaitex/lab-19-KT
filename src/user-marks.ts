@@ -10,7 +10,10 @@ type Marks = Pick<UserState, 'favorites' | 'records'>;
 export function renderCardMarks(list: HTMLElement, { favorites, records }: Marks): void {
   for (const card of list.querySelectorAll<HTMLElement>('.card[data-id]')) {
     const id = card.dataset.id ?? '';
-    requireElement('[data-action="favorite"]', HTMLButtonElement, card).setAttribute('aria-pressed', String(favorites.has(id)));
+    requireElement('[data-action="favorite"]', HTMLButtonElement, card).setAttribute(
+      'aria-pressed',
+      String(favorites.has(id)),
+    );
     const reps = records.get(id);
     const record = requireElement('.card__record', HTMLParagraphElement, card);
     record.hidden = reps === undefined;

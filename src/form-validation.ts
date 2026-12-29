@@ -8,13 +8,20 @@ import { getNativeMessage } from './messages.js';
 import type { DependentsMap, RuleMap, Validator } from './types/validation.js';
 
 // Правила поля за атрибутом name; для поля без власних правил - порожній масив
-export function getRules<Context>(rules: RuleMap<Context>, name: string): readonly Validator<Context>[] {
+export function getRules<Context>(
+  rules: RuleMap<Context>,
+  name: string,
+): readonly Validator<Context>[] {
   return rules.get(name) ?? [];
 }
 
 // Перевіряє одне поле і повертає текст помилки або ''. Спершу вбудований стан validity,
 // потім власні правила по черзі до першої помилки
-export function validateField<Context>(field: FormField, rules: readonly Validator<Context>[], context: Context): string {
+export function validateField<Context>(
+  field: FormField,
+  rules: readonly Validator<Context>[],
+  context: Context,
+): string {
   // Власне повідомлення з попередньої перевірки очищується першим: інакше поле
   // лишилося б некоректним (customError) навіть після виправлення значення
   field.setCustomValidity('');
@@ -91,7 +98,9 @@ export function isErrorShown(field: FormField): boolean {
 // Назва поля для зведення: текст <label> або <legend> групи без позначки «(обов'язкове)».
 // labels у полі введення може бути null, а [0] має тип HTMLLabelElement | undefined
 export function getFieldLabel(field: FormField): string {
-  const source = isRadio(field) ? field.closest('fieldset')?.querySelector('legend') : field.labels?.[0];
+  const source = isRadio(field)
+    ? field.closest('fieldset')?.querySelector('legend')
+    : field.labels?.[0];
   return (source?.textContent ?? field.name).replace(/\s*\(обов'язкове\)\s*$/, '').trim();
 }
 
@@ -109,7 +118,11 @@ export function getValidatableFields(form: HTMLFormElement): FormField[] {
 }
 
 // Перевіряє й показує стан одного поля, повертає текст помилки
-export function checkField<Context>(field: FormField, rules: RuleMap<Context>, context: Context): string {
+export function checkField<Context>(
+  field: FormField,
+  rules: RuleMap<Context>,
+  context: Context,
+): string {
   const message = validateField(field, getRules(rules, field.name), context);
   if (message === '') {
     clearFieldError(field);
@@ -125,7 +138,11 @@ export interface FieldError {
 }
 
 // Повна перевірка під час надсилання: поля з помилками
-export function validateForm<Context>(form: HTMLFormElement, rules: RuleMap<Context>, context: Context): FieldError[] {
+export function validateForm<Context>(
+  form: HTMLFormElement,
+  rules: RuleMap<Context>,
+  context: Context,
+): FieldError[] {
   return getValidatableFields(form)
     .map((field) => ({ field, message: checkField(field, rules, context) }))
     .filter(({ message }) => message !== '');
@@ -141,7 +158,8 @@ export function renderErrorSummary(summary: HTMLElement, errors: readonly FieldE
     item.append(link);
     return item;
   });
-  requireElement('.error-summary__title', HTMLHeadingElement, summary).textContent = `У формі є помилки: ${formatNumber(errors.length)}`;
+  requireElement('.error-summary__title', HTMLHeadingElement, summary).textContent =
+    `У формі є помилки: ${formatNumber(errors.length)}`;
   requireElement('.error-summary__list', HTMLUListElement, summary).replaceChildren(...items);
   summary.hidden = errors.length === 0;
 }
@@ -157,7 +175,14 @@ export function clearForm(form: HTMLFormElement, summary: HTMLElement): void {
 // ---------- Момент перевірки: «пізно повідомити, швидко зняти» ----------
 
 // Для перемикачів, прапорців, списків і файлів немає «закінчив вводити»: їх перевіряє change
-const CHOICE_TYPES: ReadonlySet<string> = new Set(['radio', 'checkbox', 'select-one', 'select-multiple', 'file', 'range']);
+const CHOICE_TYPES: ReadonlySet<string> = new Set([
+  'radio',
+  'checkbox',
+  'select-one',
+  'select-multiple',
+  'file',
+  'range',
+]);
 const isChoice = (field: FormField): boolean => CHOICE_TYPES.has(field.type);
 
 export interface FormValidationOptions<Context> {
@@ -184,14 +209,23 @@ export interface FormValidation {
 // Поле визначається через event.target, звужений до FormField цієї форми.
 // getContext викликається під час кожної перевірки, тож правила отримують актуальні значення
 // інших полів і поточну дату
-export function createFormValidation<Context>(
-  { form, rules, getContext, summary, dependents = new Map() }: FormValidationOptions<Context>,
-): FormValidation {
+export function createFormValidation<Context>({
+  form,
+  rules,
+  getContext,
+  summary,
+  dependents = new Map(),
+}: FormValidationOptions<Context>): FormValidation {
   const check = (field: FormField): string => checkField(field, rules, getContext());
 
-  const ownField = (target: EventTarget | null): FormField | null => (
-    target instanceof Element && isFormField(target) && target.form === form && target.name !== '' && target.willValidate ? target : null
-  );
+  const ownField = (target: EventTarget | null): FormField | null =>
+    target instanceof Element &&
+    isFormField(target) &&
+    target.form === form &&
+    target.name !== '' &&
+    target.willValidate
+      ? target
+      : null;
 
   // Залежне поле перевіряється повторно, лише якщо на ньому вже показано помилку
   const recheckDependents = (field: FormField): void => {

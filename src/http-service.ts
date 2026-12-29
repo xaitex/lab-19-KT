@@ -26,10 +26,7 @@ export function buildSearchParams(query: string): Record<string, string> {
     return {};
   }
   const where = {
-    or: [
-      { title: { contains: needle } },
-      { description: { contains: needle } },
-    ],
+    or: [{ title: { contains: needle } }, { description: { contains: needle } }],
   };
   return { _where: JSON.stringify(where) };
 }
@@ -41,7 +38,11 @@ export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 
 // Налаштування запиту. Тіло - рядок JSON; Content-Type додається лише разом з тілом.
 // Цей заголовок і методи PATCH та DELETE змушують браузер спершу надіслати попередній запит OPTIONS
-export function createRequestInit(method: HttpMethod, body: unknown, signal?: AbortSignal): RequestInit {
+export function createRequestInit(
+  method: HttpMethod,
+  body: unknown,
+  signal?: AbortSignal,
+): RequestInit {
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (body === undefined) {
     return { method, headers, signal };
@@ -87,16 +88,28 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Ex
     isItem: (value: unknown) => value is T,
     signal?: AbortSignal,
   ): Promise<T[]> {
-    const text = await requestText(fetchFn, buildUrl(baseUrl, path, params), createRequestInit('GET', undefined, signal));
+    const text = await requestText(
+      fetchFn,
+      buildUrl(baseUrl, path, params),
+      createRequestInit('GET', undefined, signal),
+    );
     return parseList(text, isItem);
   }
 
   // Запит до однієї вправи. 404 для GET, PATCH і DELETE означає «такої вправи немає» (або її вже
   // видалили) - NotFoundError. Ідентифікатор - сегмент шляху: encodeURIComponent, бо URL не знає,
   // де він закінчується
-  async function requestExercise(id: string, init: RequestInit, params: Record<string, string> = {}): Promise<string> {
+  async function requestExercise(
+    id: string,
+    init: RequestInit,
+    params: Record<string, string> = {},
+  ): Promise<string> {
     try {
-      return await requestText(fetchFn, buildUrl(baseUrl, `exercises/${encodeURIComponent(id)}`, params), init);
+      return await requestText(
+        fetchFn,
+        buildUrl(baseUrl, `exercises/${encodeURIComponent(id)}`, params),
+        init,
+      );
     } catch (error) {
       if (error instanceof HttpError && error.status === 404) {
         throw new NotFoundError(id);
@@ -111,7 +124,10 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Ex
     },
 
     async getItem(id, signal) {
-      return parseOne(await requestExercise(id, createRequestInit('GET', undefined, signal)), isExercise);
+      return parseOne(
+        await requestExercise(id, createRequestInit('GET', undefined, signal)),
+        isExercise,
+      );
     },
 
     getItemsByCategory(category, signal) {
@@ -120,7 +136,11 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Ex
 
     // Варіант 8: та сама група м'язів, інший рівень складності, без самої вправи - відбір на сервері
     getRelatedItems(item, signal) {
-      const params = { category: item.category, 'difficulty:ne': item.difficulty, 'id:ne': item.id };
+      const params = {
+        category: item.category,
+        'difficulty:ne': item.difficulty,
+        'id:ne': item.id,
+      };
       return getList('exercises', params, isExercise, signal);
     },
 
@@ -134,21 +154,32 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Ex
 
     async getPage(query, signal) {
       const url = buildUrl(baseUrl, 'exercises', buildCatalogParams(query, PER_PAGE));
-      return parsePage(await requestText(fetchFn, url, createRequestInit('GET', undefined, signal)), isExercise);
+      return parsePage(
+        await requestText(fetchFn, url, createRequestInit('GET', undefined, signal)),
+        isExercise,
+      );
     },
 
     async createItem(item, signal) {
       const url = buildUrl(baseUrl, 'exercises');
-      return parseOne(await requestText(fetchFn, url, createRequestInit('POST', withRank(item), signal)), isExercise);
+      return parseOne(
+        await requestText(fetchFn, url, createRequestInit('POST', withRank(item), signal)),
+        isExercise,
+      );
     },
 
     async updateItem(id, patch, signal) {
-      return parseOne(await requestExercise(id, createRequestInit('PATCH', withRank(patch), signal)), isExercise);
+      return parseOne(
+        await requestExercise(id, createRequestInit('PATCH', withRank(patch), signal)),
+        isExercise,
+      );
     },
 
     // _dependent: без нього json-server лишив би коментарі до вправи з exerciseId: null
     async deleteItem(id, signal) {
-      await requestExercise(id, createRequestInit('DELETE', undefined, signal), { _dependent: 'comments' });
+      await requestExercise(id, createRequestInit('DELETE', undefined, signal), {
+        _dependent: 'comments',
+      });
     },
   };
 }

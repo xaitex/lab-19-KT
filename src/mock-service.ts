@@ -15,9 +15,9 @@ import type { Exercise } from './types/exercise.js';
 export interface MockOptions {
   minDelayMs: number;
   maxDelayMs: number;
-  failureRate: number;       // 0 - ніколи, 1 - завжди
-  random: () => number;      // Math.random або передбачуване джерело
-  createId: () => string;    // ідентифікатор нової вправи; у перевірках - стале значення
+  failureRate: number; // 0 - ніколи, 1 - завжди
+  random: () => number; // Math.random або передбачуване джерело
+  createId: () => string; // ідентифікатор нової вправи; у перевірках - стале значення
 }
 
 // Звичайний режим: затримка 300-1200 мс, збоїв немає
@@ -30,7 +30,9 @@ export const DEFAULT_MOCK_OPTIONS: Readonly<MockOptions> = Object.freeze({
 });
 
 function pickDelay(options: MockOptions): number {
-  return Math.round(options.minDelayMs + options.random() * (options.maxDelayMs - options.minDelayMs));
+  return Math.round(
+    options.minDelayMs + options.random() * (options.maxDelayMs - options.minDelayMs),
+  );
 }
 
 // «Відповідь сервера»: затримка, можливий збій, тіло - рядок JSON
@@ -70,12 +72,23 @@ export function createMockService(
     },
 
     async getItemsByCategory(category, signal) {
-      return parseList(await respond(items.filter((item) => item.category === category), options, signal), isExercise);
+      return parseList(
+        await respond(
+          items.filter((item) => item.category === category),
+          options,
+          signal,
+        ),
+        isExercise,
+      );
     },
 
     async getRelatedItems(item, signal) {
-      const related = items.filter((other) => other.category === item.category
-        && other.difficulty !== item.difficulty && other.id !== item.id);
+      const related = items.filter(
+        (other) =>
+          other.category === item.category &&
+          other.difficulty !== item.difficulty &&
+          other.id !== item.id,
+      );
       return parseList(await respond(related, options, signal), isExercise);
     },
 
@@ -106,7 +119,7 @@ export function createMockService(
 
     async updateItem(id, patch, signal) {
       await respond(null, options, signal);
-      const item = findById(items, id);   // після затримки: запис міг змінити інший запит
+      const item = findById(items, id); // після затримки: запис міг змінити інший запит
       if (item === undefined) {
         throw new NotFoundError(id);
       }

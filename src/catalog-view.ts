@@ -9,11 +9,11 @@ import type { Exercise } from './types/exercise.js';
 
 export interface CatalogView {
   list: HTMLUListElement;
-  status: HTMLElement;             // role="status": оголошує завантаження й кількість
+  status: HTMLElement; // role="status": оголошує завантаження й кількість
   template: HTMLTemplateElement;
   emptyBox: HTMLElement;
   emptyText: HTMLElement;
-  errorBox: HTMLElement;           // role="alert"
+  errorBox: HTMLElement; // role="alert"
   errorText: HTMLElement;
   retryButton: HTMLButtonElement;
 }
@@ -36,12 +36,16 @@ export function createSkeletonCard(): HTMLLIElement {
 }
 
 export interface CatalogContext {
-  query: string;            // для виділення збігу в назвах
-  emptyMessage: string;     // текст порожнього стану з умовами відбору
+  query: string; // для виділення збігу в назвах
+  emptyMessage: string; // текст порожнього стану з умовами відбору
 }
 
 // Вичерпний switch: новий стан без гілки - помилка компіляції в default
-export function renderCatalogState(view: CatalogView, state: LoadState<Page<Exercise>>, context: CatalogContext): void {
+export function renderCatalogState(
+  view: CatalogView,
+  state: LoadState<Page<Exercise>>,
+  context: CatalogContext,
+): void {
   view.emptyBox.hidden = true;
   view.errorBox.hidden = true;
   switch (state.status) {
@@ -65,9 +69,9 @@ export function renderCatalogState(view: CatalogView, state: LoadState<Page<Exer
     case 'empty':
       view.list.removeAttribute('aria-busy');
       view.list.replaceChildren();
-      view.emptyText.textContent = context.emptyMessage;   // текст запиту - лише через textContent
+      view.emptyText.textContent = context.emptyMessage; // текст запиту - лише через textContent
       view.emptyBox.hidden = false;
-      view.status.textContent = formatFound(0);   // подробиці - у блоці порожнього стану
+      view.status.textContent = formatFound(0); // подробиці - у блоці порожнього стану
       break;
     case 'error':
       view.list.removeAttribute('aria-busy');
@@ -75,7 +79,7 @@ export function renderCatalogState(view: CatalogView, state: LoadState<Page<Exer
       view.errorText.textContent = state.message;
       view.retryButton.hidden = !state.canRetry;
       view.errorBox.hidden = false;
-      view.status.textContent = '';   // повідомлення оголосить role="alert"
+      view.status.textContent = ''; // повідомлення оголосить role="alert"
       break;
     default: {
       const unreachable: never = state;

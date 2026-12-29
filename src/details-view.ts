@@ -1,7 +1,12 @@
 // Відображення станів сторінки деталей. Від LoadState відрізняється двома речами:
 // замість 'empty' є 'not-found' (такої вправи немає - повторна спроба не допоможе),
 // а 'success' несе одразу вправу, коментарі й пов'язані вправи
-import { finishDetailsLoading, renderDetailsFailure, renderDetailsPage, showDetailsLoading } from './details.js';
+import {
+  finishDetailsLoading,
+  renderDetailsFailure,
+  renderDetailsPage,
+  showDetailsLoading,
+} from './details.js';
 import type { DetailsPage } from './details.js';
 import type { DetailsData } from './details-loader.js';
 import { renderComments, renderRelated } from './details-sections.js';
@@ -9,15 +14,14 @@ import type { SectionView } from './details-sections.js';
 import type { LoadState } from './load-state.js';
 
 export type DetailsState =
-  | Exclude<LoadState<DetailsData>, { status: 'empty' }>
-  | { status: 'not-found'; id: string | null };
+  Exclude<LoadState<DetailsData>, { status: 'empty' }> | { status: 'not-found'; id: string | null };
 
 export interface DetailsView {
   page: DetailsPage;
   comments: SectionView;
   related: SectionView;
   cardTemplate: HTMLTemplateElement;
-  errorBox: HTMLElement;          // role="alert"
+  errorBox: HTMLElement; // role="alert"
   errorText: HTMLElement;
   retryButton: HTMLButtonElement;
 }

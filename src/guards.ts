@@ -17,12 +17,16 @@ export function isLevel(value: string | null | undefined): value is Level {
 }
 
 // Значення фільтра категорії: група м'язів або 'all'
-export function isCategoryFilter(value: string | null | undefined): value is CatalogQuery['category'] {
+export function isCategoryFilter(
+  value: string | null | undefined,
+): value is CatalogQuery['category'] {
   return value === 'all' || isMuscleGroup(value);
 }
 
 // Значення фільтра рівня складності: рівень або 'all'
-export function isDifficultyFilter(value: string | null | undefined): value is CatalogQuery['difficulty'] {
+export function isDifficultyFilter(
+  value: string | null | undefined,
+): value is CatalogQuery['difficulty'] {
   return value === 'all' || isLevel(value);
 }
 

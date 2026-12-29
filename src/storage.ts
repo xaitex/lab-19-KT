@@ -56,11 +56,15 @@ export function parseRecords(text: string | null): Records {
   if (!isRecord(data)) {
     return new Map();
   }
-  return new Map(Object.entries(data).filter((entry): entry is [string, number] => isRecordReps(entry[1])));
+  return new Map(
+    Object.entries(data).filter((entry): entry is [string, number] => isRecordReps(entry[1])),
+  );
 }
 
 export function serializeRecords(records: Records): string {
-  return JSON.stringify(Object.fromEntries([...records].toSorted(([a], [b]) => a.localeCompare(b))));
+  return JSON.stringify(
+    Object.fromEntries([...records].toSorted(([a], [b]) => a.localeCompare(b))),
+  );
 }
 
 // Тема - звичайний рядок без JSON: його читає ще й скрипт у partials/theme-script.html

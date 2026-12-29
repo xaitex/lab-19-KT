@@ -28,7 +28,11 @@ export function selectRelated(item: Exercise, sameCategory: readonly Exercise[])
 // Вправа обов'язкова, коментарі - ні: Promise.allSettled не відхиляється, а результат кожного
 // запиту перевіряється за полем status. Помилку обов'язкового запиту функція кидає далі
 // без змін: що показати користувачеві, вирішує сторінка
-export async function loadDetails(service: ExerciseService, id: string, signal?: AbortSignal): Promise<DetailsData> {
+export async function loadDetails(
+  service: ExerciseService,
+  id: string,
+  signal?: AbortSignal,
+): Promise<DetailsData> {
   const [itemResult, commentsResult] = await Promise.allSettled([
     service.getItem(id, signal),
     service.getComments(id, signal),

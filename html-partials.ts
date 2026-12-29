@@ -20,11 +20,17 @@ export function markCurrentPage(html: string, page: string): string {
 
 // load передається параметром: модуль розширення читає файл, а тест - об'єкт.
 // Директива з шляхом (../secret.txt) - помилка збирання, а не коментар, який ніхто не помітить
-export function includePartials(html: string, page: string, load: (name: string) => string): string {
+export function includePartials(
+  html: string,
+  page: string,
+  load: (name: string) => string,
+): string {
   return html.replace(INCLUDE, (_directive, value: string) => {
     const name = value.trim();
     if (!PARTIAL_NAME.test(name)) {
-      throw new Error(`${page}: у директиві include має бути лише ім'я файлу .html, а не «${name}»`);
+      throw new Error(
+        `${page}: у директиві include має бути лише ім'я файлу .html, а не «${name}»`,
+      );
     }
     return markCurrentPage(load(name), page);
   });
@@ -34,9 +40,11 @@ export function htmlPartials(directory: string): Plugin {
   return {
     name: 'html-partials',
     transformIndexHtml: {
-      order: 'pre',   // до обробки HTML самим Vite: він має побачити посилання й скрипти з фрагментів
+      order: 'pre', // до обробки HTML самим Vite: він має побачити посилання й скрипти з фрагментів
       handler(html, context) {
-        return includePartials(html, basename(context.filename), (name) => readPartial(directory, name));
+        return includePartials(html, basename(context.filename), (name) =>
+          readPartial(directory, name),
+        );
       },
     },
     // Vite не знає, що сторінка залежить від фрагментів: каталог треба спостерігати окремо
@@ -62,7 +70,10 @@ export function addRenderBlocking(html: string, id: string): string {
   if (!html.includes(BUILT_MODULE)) {
     throw new Error(`Не знайдено зібраний модуль для ${id}`);
   }
-  return html.replace(BUILT_MODULE, `<script type="module" id="${id}" blocking="render" crossorigin`);
+  return html.replace(
+    BUILT_MODULE,
+    `<script type="module" id="${id}" blocking="render" crossorigin`,
+  );
 }
 
 export function renderBlockingModule(page: string, id: string): Plugin {
@@ -71,7 +82,8 @@ export function renderBlockingModule(page: string, id: string): Plugin {
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
-      handler: (html, context) => (basename(context.filename) === page ? addRenderBlocking(html, id) : html),
+      handler: (html, context) =>
+        basename(context.filename) === page ? addRenderBlocking(html, id) : html,
     },
   };
 }

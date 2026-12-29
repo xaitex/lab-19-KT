@@ -18,7 +18,12 @@ import { diffItem, isEmptyPatch } from './item-diff.js';
 import { mergeDraft } from './item-draft.js';
 import { describeError } from './load-state.js';
 import { withNotice } from './notice.js';
-import { isDifficultyRadio, openDescription, readSelectedLevel, updateDescriptionRequirement } from './description-requirement.js';
+import {
+  isDifficultyRadio,
+  openDescription,
+  readSelectedLevel,
+  updateDescriptionRequirement,
+} from './description-requirement.js';
 import type { DescriptionView } from './description-requirement.js';
 import type { Exercise } from './types/exercise.js';
 import type { ExercisePatch } from './types/exercise-patch.js';
@@ -45,16 +50,20 @@ const deleteButton = requireElement('#delete-button', HTMLButtonElement, form);
 const deleteDialog = requireElement('#delete-dialog', HTMLDialogElement);
 const deleteName = requireElement('#delete-name', HTMLElement, deleteDialog);
 const user = initHeader();
-const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
+const service = createService(
+  readDataSource(new URL(window.location.href)),
+  window.location.search,
+);
 
 function showNotFound(rawId: string | null): void {
   form.hidden = true;
   intro.hidden = true;
-  backLink.hidden = true;   // у повідомленні вже є посилання на каталог і адміністрування
+  backLink.hidden = true; // у повідомленні вже є посилання на каталог і адміністрування
   notFound.hidden = false;
-  notFoundText.textContent = rawId === null || rawId === ''
-    ? 'В адресі сторінки не вказано ідентифікатор вправи.'
-    : `Вправи з ідентифікатором «${rawId}» немає в каталозі. Можливо, її вже видалили.`;
+  notFoundText.textContent =
+    rawId === null || rawId === ''
+      ? 'В адресі сторінки не вказано ідентифікатор вправи.'
+      : `Вправи з ідентифікатором «${rawId}» немає в каталозі. Можливо, її вже видалили.`;
   heading.textContent = 'Вправу не знайдено';
   crumb.textContent = 'Вправу не знайдено';
   document.title = buildPageTitle('Вправу не знайдено');
@@ -88,7 +97,11 @@ function startEditing(item: Exercise, exercises: readonly Exercise[]): void {
   };
 
   const validation = createFormValidation({
-    form, rules: EXERCISE_RULE_MAP, getContext, summary, dependents: EXERCISE_DEPENDENTS_MAP,
+    form,
+    rules: EXERCISE_RULE_MAP,
+    getContext,
+    summary,
+    dependents: EXERCISE_DEPENDENTS_MAP,
   });
 
   // Вправу, видалену іншим адміністратором, зберегти не можна: замість форми - повідомлення
@@ -114,20 +127,20 @@ function startEditing(item: Exercise, exercises: readonly Exercise[]): void {
     } finally {
       setPending(form, false);
     }
-    submitButton.focus();   // вимкнена кнопка втратила фокус; для схованої форми виклик нічого не робить
+    submitButton.focus(); // вимкнена кнопка втратила фокус; для схованої форми виклик нічого не робить
   }
 
   // Після видалення - каталог. replace: кнопка «Назад» не поверне на сторінку вправи, якої вже немає
   async function removeItem(): Promise<void> {
     deleteName.textContent = original.title;
-    if (!await askConfirmation(deleteDialog)) {
+    if (!(await askConfirmation(deleteDialog))) {
       return;
     }
     setPending(form, true);
     showStatus(formStatus, 'pending', 'Видалення...');
     try {
       await service.deleteItem(original.id);
-      user.forget(original.id);   // інакше лічильник рахував би вправу, якої вже немає
+      user.forget(original.id); // інакше лічильник рахував би вправу, якої вже немає
       showStatus(formStatus, 'success', 'Вправу видалено. Відкриваємо каталог...');
       window.location.replace(withNotice('index.html', 'deleted'));
     } catch (error) {

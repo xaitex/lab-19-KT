@@ -17,7 +17,12 @@ const MAX_STAGGER_INDEX = 8;
 // index - місце картки в списку, від нього залежить затримка появи.
 // inFirstRow - картку видно без прокручування: її зображення завантажується одразу
 // й з високим пріоритетом, решта (і всі схожі вправи) - ліниво
-export function createCard(item: Exercise, template: HTMLTemplateElement, index: number, inFirstRow = false): HTMLLIElement {
+export function createCard(
+  item: Exercise,
+  template: HTMLTemplateElement,
+  index: number,
+  inFirstRow = false,
+): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.catalog__item', HTMLLIElement, fragment);
   const card = requireElement('.card', HTMLElement, listItem);
@@ -47,19 +52,26 @@ export function createCard(item: Exercise, template: HTMLTemplateElement, index:
 
   const category = requireElement('.card__category', HTMLParagraphElement, card);
   category.dataset.category = item.category;
-  requireElement('.card__value', HTMLSpanElement, category).textContent = categoryLabel(item.category);
+  requireElement('.card__value', HTMLSpanElement, category).textContent = categoryLabel(
+    item.category,
+  );
 
   const type = requireElement('.card__type data', HTMLDataElement, card);
   type.value = String(item.isBase);
   type.textContent = item.isBase ? 'Базова змагальна вправа' : 'Допоміжна силова вправа';
 
-  requireElement('.card__status', HTMLParagraphElement, card).textContent = item.available ? 'Доступна в програмі' : 'Тимчасово недоступна';
+  requireElement('.card__status', HTMLParagraphElement, card).textContent = item.available
+    ? 'Доступна в програмі'
+    : 'Тимчасово недоступна';
 
   // Опис схований атрибутом hidden; aria-controls пов'язує кнопку з ним через унікальний id
   const description = requireElement('.card__desc', HTMLParagraphElement, card);
   description.id = `description-${item.id}`;
   requireElement('.card__value', HTMLSpanElement, description).textContent = item.description ?? '';
-  requireElement('[data-action="toggle-description"]', HTMLButtonElement, card).setAttribute('aria-controls', description.id);
+  requireElement('[data-action="toggle-description"]', HTMLButtonElement, card).setAttribute(
+    'aria-controls',
+    description.id,
+  );
 
   const date = requireElement('.card__date time', HTMLTimeElement, card);
   date.dateTime = item.addedAt;

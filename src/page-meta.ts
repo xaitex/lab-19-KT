@@ -7,7 +7,7 @@ import type { Exercise } from './types/exercise.js';
 export const PROJECT_NAME = 'Силовий Атлет';
 
 export function buildPageTitle(heading: string): string {
-  return `${heading} \u2013 ${PROJECT_NAME}`;   // \u2013 - середнє тире, як у <title> сторінок
+  return `${heading} \u2013 ${PROJECT_NAME}`; // \u2013 - середнє тире, як у <title> сторінок
 }
 
 // Назва на початку робить опис зрозумілим, навіть якщо опис техніки складається з одного речення

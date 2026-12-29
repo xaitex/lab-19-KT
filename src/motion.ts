@@ -6,8 +6,7 @@ export function prefersReducedMotion(): boolean {
 }
 
 export function canUseViewTransitions(): boolean {
-  return typeof document.startViewTransition === 'function'
-    && !prefersReducedMotion();
+  return typeof document.startViewTransition === 'function' && !prefersReducedMotion();
 }
 
 // Виконує синхронну функцію оновлення DOM з переходом або, якщо він недоступний, без нього.

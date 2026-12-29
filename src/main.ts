@@ -46,7 +46,10 @@ const view: CatalogView = {
   errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
   retryButton: requireElement('#catalog-retry', HTMLButtonElement),
 };
-const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
+const service = createService(
+  readDataSource(new URL(window.location.href)),
+  window.location.search,
+);
 // Кожен новий запит каталогу скасовує попередній: відповідь на застарілий стан
 // не перезапише актуальний результат (стан гонитви)
 const nextSignal = createLatestRequest();
@@ -82,7 +85,13 @@ function writeAddress(mode: 'push' | 'replace'): void {
 
 function renderItems({ data, total }: Pick<Page<Exercise>, 'data' | 'total'>): void {
   renderCardMarks(list, user);
-  renderStats(statsPanel, total, calculateStats(data), countByCategory(data), countByDifficulty(data));
+  renderStats(
+    statsPanel,
+    total,
+    calculateStats(data),
+    countByCategory(data),
+    countByDifficulty(data),
+  );
 }
 
 // Уже отриманий результат: лише зміни DOM, без очікувань, тому функція придатна для View Transition
@@ -122,7 +131,7 @@ async function load({ focusHeading = false, firstLoad = false } = {}): Promise<v
     }
     renderResult(result, context);
     if (focusHeading) {
-      heading.focus();   // тут, а не після переходу: фокус не чекає кінця анімації
+      heading.focus(); // тут, а не після переходу: фокус не чекає кінця анімації
     }
   };
   if (firstLoad) {
@@ -132,7 +141,11 @@ async function load({ focusHeading = false, firstLoad = false } = {}): Promise<v
   }
 }
 
-function navigate(next: CatalogQuery, mode: 'push' | 'replace', options?: { focusHeading: boolean }): void {
+function navigate(
+  next: CatalogQuery,
+  mode: 'push' | 'replace',
+  options?: { focusHeading: boolean },
+): void {
   state = next;
   writeAddress(mode);
   void load(options);
@@ -235,5 +248,5 @@ user.subscribe(() => {
 window.addEventListener('pageswap', rememberImage);
 showNotice(requireElement('#notice', HTMLParagraphElement));
 fillFilterForm(form, state);
-writeAddress('replace');   // некоректні параметри з адреси прибираються
+writeAddress('replace'); // некоректні параметри з адреси прибираються
 void load({ firstLoad: true });

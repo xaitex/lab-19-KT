@@ -6,8 +6,10 @@
 import { isLevel } from './guards.js';
 import type { Level } from './types/exercise.js';
 
-const OPTIONAL_HINT = 'Необов\'язкове. Якщо заповнюєте, від 20 до 1000 символів. Для рівня «Високий» обов\'язкове і довше за 50 символів.';
-const REQUIRED_HINT = 'Обов\'язкове для рівня «Високий»: опишіть техніку довше за 50 символів (не більше 1000).';
+const OPTIONAL_HINT =
+  "Необов'язкове. Якщо заповнюєте, від 20 до 1000 символів. Для рівня «Високий» обов'язкове і довше за 50 символів.";
+const REQUIRED_HINT =
+  "Обов'язкове для рівня «Високий»: опишіть техніку довше за 50 символів (не більше 1000).";
 
 // Рівень, вибраний у групі перемикачів difficulty, або null (нічого не вибрано
 // чи значення змінено в DevTools). namedItem повертає RadioNodeList | Element | null
@@ -22,9 +24,9 @@ export function describeDescriptionHint(level: Level | null): string {
 }
 
 export interface DescriptionView {
-  input: HTMLTextAreaElement;   // точний тип: в Element немає властивості required
+  input: HTMLTextAreaElement; // точний тип: в Element немає властивості required
   hint: HTMLElement;
-  field: HTMLElement;           // обгортка поля з підписом, підказкою й помилкою
+  field: HTMLElement; // обгортка поля з підписом, підказкою й помилкою
   openButton: HTMLButtonElement;
 }
 
@@ -49,5 +51,7 @@ export function openDescription(view: DescriptionView): void {
 
 // Ціль події change - перемикач рівня складності
 export function isDifficultyRadio(target: EventTarget | null): boolean {
-  return target instanceof HTMLInputElement && target.type === 'radio' && target.name === 'difficulty';
+  return (
+    target instanceof HTMLInputElement && target.type === 'radio' && target.name === 'difficulty'
+  );
 }

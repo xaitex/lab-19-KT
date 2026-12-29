@@ -6,16 +6,16 @@ import type { Exercise, NewExercise } from './exercise.js';
 // під час кожної перевірки, тож правила отримують актуальні значення інших полів і дату
 export interface ValidationContext {
   items: readonly Exercise[];
-  currentId: string | null;   // вправа, що редагується; null - нова вправа
-  today: string;              // РРРР-ММ-ДД
+  currentId: string | null; // вправа, що редагується; null - нова вправа
+  today: string; // РРРР-ММ-ДД
   // значення полів-ключів залежностей у тому вигляді, в якому їх дає форма, - рядки
   values: Readonly<Pick<Record<keyof NewExercise, string>, 'sets' | 'difficulty'>>;
 }
 
 // Контекст правил форми відгуку: лише поточний час
 export interface FeedbackContext {
-  today: string;              // РРРР-ММ-ДД
-  time: string;               // ГГ:ХХ, поточний час
+  today: string; // РРРР-ММ-ДД
+  time: string; // ГГ:ХХ, поточний час
   values: Readonly<Pick<Record<keyof Feedback, string>, 'trainingDate'>>;
 }
 

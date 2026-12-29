@@ -6,13 +6,16 @@ import type { ExerciseService } from './exercise-service.js';
 import { withTimeout } from './latest-request.js';
 
 export interface RetryOptions {
-  attempts: number;              // усього спроб, разом з першою
-  baseDelayMs: number;           // пауза після першої невдачі - від половини до повного значення
-  signal?: AbortSignal;          // скасування перериває і спробу, і паузу між спробами
-  random?: () => number;         // джерело випадкових чисел; у перевірках - стале значення
+  attempts: number; // усього спроб, разом з першою
+  baseDelayMs: number; // пауза після першої невдачі - від половини до повного значення
+  signal?: AbortSignal; // скасування перериває і спробу, і паузу між спробами
+  random?: () => number; // джерело випадкових чисел; у перевірках - стале значення
 }
 
-export const DEFAULT_RETRY: Readonly<RetryOptions> = Object.freeze({ attempts: 3, baseDelayMs: 500 });
+export const DEFAULT_RETRY: Readonly<RetryOptions> = Object.freeze({
+  attempts: 3,
+  baseDelayMs: 500,
+});
 
 // Повторюються лише тимчасові збої: немає з'єднання, 5xx, 429 (забагато запитів) і тайм-аут.
 // 404 та інші 4xx, ParseError і скасування постійні: повтор дав би той самий результат
@@ -31,13 +34,20 @@ export function isRetryable(error: unknown, signal?: AbortSignal): boolean {
 
 // Пауза перед спробою attempt + 1: експонента 500, 1000, 2000 мс, з якої випадкова складова
 // (jitter) залишає від половини до повного значення, щоб клієнти не повторювали запити одночасно
-export function backoffDelay(attempt: number, baseDelayMs: number, random: () => number = Math.random): number {
+export function backoffDelay(
+  attempt: number,
+  baseDelayMs: number,
+  random: () => number = Math.random,
+): number {
   const exponential = baseDelayMs * 2 ** (attempt - 1);
   return Math.round(exponential / 2 + random() * (exponential / 2));
 }
 
 // Цикл без умови завершується лише через return або throw - компілятор це розуміє
-export async function retry<T>(operation: (attempt: number) => Promise<T>, options: RetryOptions): Promise<T> {
+export async function retry<T>(
+  operation: (attempt: number) => Promise<T>,
+  options: RetryOptions,
+): Promise<T> {
   for (let attempt = 1; ; attempt += 1) {
     try {
       return await operation(attempt);
@@ -58,9 +68,8 @@ export function withRetry(
   options: Omit<RetryOptions, 'signal'> = DEFAULT_RETRY,
   timeoutMs: number = REQUEST_TIMEOUT_MS,
 ): ExerciseService {
-  const attemptSignal = (signal?: AbortSignal): AbortSignal => (
-    signal === undefined ? AbortSignal.timeout(timeoutMs) : withTimeout(signal, timeoutMs)
-  );
+  const attemptSignal = (signal?: AbortSignal): AbortSignal =>
+    signal === undefined ? AbortSignal.timeout(timeoutMs) : withTimeout(signal, timeoutMs);
   function run<T>(call: (signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T> {
     return retry(() => call(attemptSignal(signal)), { ...options, signal });
   }
@@ -72,7 +81,8 @@ export function withRetry(
   return {
     getItems: (signal) => run((s) => service.getItems(s), signal),
     getItem: (id, signal) => run((s) => service.getItem(id, s), signal),
-    getItemsByCategory: (category, signal) => run((s) => service.getItemsByCategory(category, s), signal),
+    getItemsByCategory: (category, signal) =>
+      run((s) => service.getItemsByCategory(category, s), signal),
     getRelatedItems: (item, signal) => run((s) => service.getRelatedItems(item, s), signal),
     searchItems: (query, signal) => run((s) => service.searchItems(query, s), signal),
     getComments: (itemId, signal) => run((s) => service.getComments(itemId, s), signal),

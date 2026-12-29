@@ -41,18 +41,24 @@ export function renderPagination(
     links.push(createLink(['Попередня', createHint(' сторінка')], buildHref(page - 1)));
   }
   for (let number = 1; number <= pages; number += 1) {
-    links.push(number === page ? createCurrent(number) : createLink([createHint('Сторінка '), String(number)], buildHref(number)));
+    links.push(
+      number === page
+        ? createCurrent(number)
+        : createLink([createHint('Сторінка '), String(number)], buildHref(number)),
+    );
   }
   if (page < pages) {
     links.push(createLink(['Наступна', createHint(' сторінка')], buildHref(page + 1)));
   }
   const list = document.createElement('ul');
   list.className = 'pagination__list';
-  list.append(...links.map((link) => {
-    const item = document.createElement('li');
-    item.append(link);
-    return item;
-  }));
+  list.append(
+    ...links.map((link) => {
+      const item = document.createElement('li');
+      item.append(link);
+      return item;
+    }),
+  );
   nav.replaceChildren(list);
 }
 

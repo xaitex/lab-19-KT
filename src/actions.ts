@@ -20,7 +20,9 @@ export function toggleDescription(button: HTMLButtonElement, card: HTMLElement):
   const expanded = button.getAttribute('aria-expanded') === 'true';
   button.setAttribute('aria-expanded', String(!expanded));
   description.hidden = expanded;
-  requireElement('.card__action-label', HTMLSpanElement, button).textContent = expanded ? 'Показати опис' : 'Сховати опис';
+  requireElement('.card__action-label', HTMLSpanElement, button).textContent = expanded
+    ? 'Показати опис'
+    : 'Сховати опис';
 }
 
 // Вичерпна обробка: дія без case стає помилкою компіляції в гілці default

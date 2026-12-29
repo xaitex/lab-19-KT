@@ -12,28 +12,28 @@ export type Level = (typeof LEVELS)[number];
 
 // Елемент вкладеного масиву programLevels: рядок таблиці програми на сторінці деталей
 export interface ProgramLevel {
-  level: string;          // рівень підготовки зі стажем: «Початковий (до 6 місяців)»
+  level: string; // рівень підготовки зі стажем: «Початковий (до 6 місяців)»
   sets: number;
   repsFrom: number;
   repsTo: number;
-  intensityFrom: number;  // % від 1RM, 0 - вага власного тіла
+  intensityFrom: number; // % від 1RM, 0 - вага власного тіла
   intensityTo: number;
   restMinutes: number;
 }
 
 export interface Exercise {
-  readonly id: string;              // рядок: так ідентифікатори зберігає json-server (ЛР14)
+  readonly id: string; // рядок: так ідентифікатори зберігає json-server (ЛР14)
   title: string;
-  code: string;                    // AA-000
+  code: string; // AA-000
   category: MuscleGroup;
   difficulty: Level;
-  reps: number;                    // обсяг повторень за тренування, ділиться на sets
+  reps: number; // обсяг повторень за тренування, ділиться на sets
   sets: number;
-  addedAt: string;                 // РРРР-ММ-ДД
-  image: string;                   // назва набору файлів images/<image>-<ширина>.webp
+  addedAt: string; // РРРР-ММ-ДД
+  image: string; // назва набору файлів images/<image>-<ширина>.webp
   imageAlt: string;
   imageCaption: string;
-  description: string | null;      // опис техніки; null - опису немає (необов'язкове поле форми)
+  description: string | null; // опис техніки; null - опису немає (необов'язкове поле форми)
   biomechanics: readonly string[];
   muscles: string;
   equipment: string;
@@ -47,4 +47,15 @@ export type NewExercise = Omit<Exercise, 'id'>;
 
 // Дані форми адміністратора: поля моделі, які вводить користувач. Решту полів додають
 // toNewExercise (нова вправа) і mergeDraft (зміни наявної) з item-draft.ts
-export type ExerciseDraft = Pick<NewExercise, 'title' | 'code' | 'category' | 'difficulty' | 'sets' | 'reps' | 'addedAt' | 'description' | 'isBase'>;
+export type ExerciseDraft = Pick<
+  NewExercise,
+  | 'title'
+  | 'code'
+  | 'category'
+  | 'difficulty'
+  | 'sets'
+  | 'reps'
+  | 'addedAt'
+  | 'description'
+  | 'isBase'
+>;

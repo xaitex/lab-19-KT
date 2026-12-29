@@ -25,5 +25,5 @@ export interface ExerciseService {
   // Автоматично не повторюються (retry.ts)
   createItem(item: NewExercise, signal?: AbortSignal): Promise<Exercise>;
   updateItem(id: string, patch: ExercisePatch, signal?: AbortSignal): Promise<Exercise>;
-  deleteItem(id: string, signal?: AbortSignal): Promise<void>;   // разом з коментарями до вправи
+  deleteItem(id: string, signal?: AbortSignal): Promise<void>; // разом з коментарями до вправи
 }

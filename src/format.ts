@@ -60,17 +60,42 @@ const pluralRules = new Intl.PluralRules('uk-UA');
 
 // Форми слова для категорій, які використовує українська мова
 export interface PluralForms {
-  one: string;    // 1, 21, 31 ...
-  few: string;    // 2-4, 22-24 ...
-  many: string;   // 0, 5-20, 25-30 ...
-  other: string;  // дробові числа: 1,5
+  one: string; // 1, 21, 31 ...
+  few: string; // 2-4, 22-24 ...
+  many: string; // 0, 5-20, 25-30 ...
+  other: string; // дробові числа: 1,5
 }
 
-export const LIFT_FORMS: PluralForms = { one: 'підйом', few: 'підйоми', many: 'підйомів', other: 'підйому' };
-export const SET_FORMS: PluralForms = { one: 'підхід', few: 'підходи', many: 'підходів', other: 'підходу' };
-export const REPETITION_FORMS: PluralForms = { one: 'повторення', few: 'повторення', many: 'повторень', other: 'повторення' };
-export const MINUTE_FORMS: PluralForms = { one: 'хвилина', few: 'хвилини', many: 'хвилин', other: 'хвилини' };
-export const EXERCISE_FORMS: PluralForms = { one: 'вправа', few: 'вправи', many: 'вправ', other: 'вправи' };
+export const LIFT_FORMS: PluralForms = {
+  one: 'підйом',
+  few: 'підйоми',
+  many: 'підйомів',
+  other: 'підйому',
+};
+export const SET_FORMS: PluralForms = {
+  one: 'підхід',
+  few: 'підходи',
+  many: 'підходів',
+  other: 'підходу',
+};
+export const REPETITION_FORMS: PluralForms = {
+  one: 'повторення',
+  few: 'повторення',
+  many: 'повторень',
+  other: 'повторення',
+};
+export const MINUTE_FORMS: PluralForms = {
+  one: 'хвилина',
+  few: 'хвилини',
+  many: 'хвилин',
+  other: 'хвилини',
+};
+export const EXERCISE_FORMS: PluralForms = {
+  one: 'вправа',
+  few: 'вправи',
+  many: 'вправ',
+  other: 'вправи',
+};
 
 export function formatNumber(value: number): string {
   return numberFormat.format(value);
@@ -130,13 +155,21 @@ export function formatAverage(value: number): string {
 }
 
 // null у статистиці означає «немає даних» (порожній список): замість числа - прочерк
-export function formatStat(value: number | null, formatter: (value: number) => string = formatNumber): string {
+export function formatStat(
+  value: number | null,
+  formatter: (value: number) => string = formatNumber,
+): string {
   return value === null ? '-' : formatter(value);
 }
 
 // Повідомлення в живій області над каталогом: «Знайдено вправ: 6 із 15»
 // Форми слова після «знайдено»: знайдено 1 вправу, 3 вправи, 5 вправ, 1,5 вправи
-export const FOUND_FORMS: PluralForms = { one: 'вправу', few: 'вправи', many: 'вправ', other: 'вправи' };
+export const FOUND_FORMS: PluralForms = {
+  one: 'вправу',
+  few: 'вправи',
+  many: 'вправ',
+  other: 'вправи',
+};
 
 // Статус каталогу після завантаження з сервісу: «Знайдено 5 вправ»
 export function formatFound(found: number): string {
@@ -144,8 +177,18 @@ export function formatFound(found: number): string {
 }
 
 // «Знайдено 15 вправ, сторінка 2 з 3»; для однієї сторінки - без номера
-export function formatFoundPage({ total, page, pages }: { total: number; page: number; pages: number }): string {
-  return pages > 1 ? `${formatFound(total)}, сторінка ${formatNumber(page)} з ${formatNumber(pages)}` : formatFound(total);
+export function formatFoundPage({
+  total,
+  page,
+  pages,
+}: {
+  total: number;
+  page: number;
+  pages: number;
+}): string {
+  return pages > 1
+    ? `${formatFound(total)}, сторінка ${formatNumber(page)} з ${formatNumber(pages)}`
+    : formatFound(total);
 }
 
 // Місцева дата й час у форматах полів date і datetime-local: '2026-12-04', '2026-12-04T18:30'.

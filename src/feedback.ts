@@ -15,11 +15,19 @@ const trainingDate = requireElement('#fb-training-date', HTMLInputElement, form)
 // Поточні дата й час і вибрана дата тренування передаються в правила через контекст
 function getContext(): FeedbackContext {
   const now = toLocalIsoDateTime(new Date());
-  return { today: toLocalIsoDate(new Date()), time: now.slice(11), values: { trainingDate: trainingDate.value } };
+  return {
+    today: toLocalIsoDate(new Date()),
+    time: now.slice(11),
+    values: { trainingDate: trainingDate.value },
+  };
 }
 
 const validation = createFormValidation({
-  form, rules: FEEDBACK_RULE_MAP, getContext, summary, dependents: FEEDBACK_DEPENDENTS_MAP,
+  form,
+  rules: FEEDBACK_RULE_MAP,
+  getContext,
+  summary,
+  dependents: FEEDBACK_DEPENDENTS_MAP,
 });
 
 form.noValidate = true;

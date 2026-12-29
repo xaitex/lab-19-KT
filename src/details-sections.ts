@@ -39,15 +39,23 @@ export function describeComments(comments: readonly ExerciseComment[] | null): s
   return comments.length === 0 ? 'Коментарів поки немає' : '';
 }
 
-export function renderComments(view: SectionView, comments: readonly ExerciseComment[] | null): void {
+export function renderComments(
+  view: SectionView,
+  comments: readonly ExerciseComment[] | null,
+): void {
   view.status.textContent = describeComments(comments);
   view.status.hidden = view.status.textContent === '';
   view.list.replaceChildren(...(comments ?? []).map(createCommentItem));
   view.section.hidden = false;
 }
 
-export function renderRelated(view: SectionView, items: readonly Exercise[], template: HTMLTemplateElement): void {
-  view.status.textContent = items.length === 0 ? 'Інших вправ на цю групу м\'язів з іншим рівнем складності поки немає' : '';
+export function renderRelated(
+  view: SectionView,
+  items: readonly Exercise[],
+  template: HTMLTemplateElement,
+): void {
+  view.status.textContent =
+    items.length === 0 ? "Інших вправ на цю групу м'язів з іншим рівнем складності поки немає" : '';
   view.status.hidden = items.length > 0;
   view.list.replaceChildren(...items.map((item, index) => createCard(item, template, index)));
   view.section.hidden = false;
