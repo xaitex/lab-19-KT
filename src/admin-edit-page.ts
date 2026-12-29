@@ -6,6 +6,7 @@ import { createService } from './create-service.js';
 import { NotFoundError } from './errors.js';
 import { requireElement } from './dom.js';
 import { toLocalIsoDate } from './format.js';
+import { initHeader } from './header.js';
 import { readText } from './form-values.js';
 import { readItemId } from './details.js';
 import { buildPageTitle } from './page-meta.js';
@@ -43,6 +44,7 @@ const submitButton = requireElement('button[type="submit"]', HTMLButtonElement, 
 const deleteButton = requireElement('#delete-button', HTMLButtonElement, form);
 const deleteDialog = requireElement('#delete-dialog', HTMLDialogElement);
 const deleteName = requireElement('#delete-name', HTMLElement, deleteDialog);
+const user = initHeader();
 const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 
 function showNotFound(rawId: string | null): void {
@@ -125,6 +127,7 @@ function startEditing(item: Exercise, exercises: readonly Exercise[]): void {
     showStatus(formStatus, 'pending', 'Видалення...');
     try {
       await service.deleteItem(original.id);
+      user.forget(original.id);   // інакше лічильник рахував би вправу, якої вже немає
       showStatus(formStatus, 'success', 'Вправу видалено. Відкриваємо каталог...');
       window.location.replace(withNotice('index.html', 'deleted'));
     } catch (error) {

@@ -1044,7 +1044,8 @@
     flex: 1 1 100%;
   }
 
-  .site-header__menu-button {
+  .site-header__menu-button,
+  .site-header__search .button {
     padding-inline: var(--space-m);
   }
 
@@ -1058,7 +1059,7 @@
     }
 
     .site-header__search {
-      flex: 1 1 20rem;             /* стає в рядок із лічильником вибраного */
+      flex: 1 1 15rem;             /* від 75rem стає в рядок із лічильником і темою */
       max-inline-size: 30rem;
       margin-inline-start: auto;   /* притискає пошук до кінця рядка */
     }
@@ -2168,6 +2169,50 @@
   .form__open {
     grid-column: 1 / -1;
     justify-self: start;
+  }
+}
+
+/* ---------- Стан користувача (ЛР19): тема, рекорд, повідомлення сховища ---------- */
+@layer components {
+  /* Порожня жива область не займає рядка шапки (див. .form-status) */
+  .site-header__status {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .site-header__status:empty {
+    position: absolute;
+  }
+
+  .card__record {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .my-marks__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-start: var(--space-m);
+  }
+
+  .my-marks__form > :is(.form__label, .form__error) {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+
+  .my-marks__form .form__control {
+    flex: 0 1 8rem;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+
+  .my-marks .form-status {
+    margin-block-start: var(--space-m);
   }
 }
 

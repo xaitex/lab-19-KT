@@ -4,7 +4,7 @@
 import { requireElement } from './dom.js';
 import { describeEmptyResult } from './catalog.js';
 import { handleCatalogClick } from './actions.js';
-import { formatFavorites } from './format.js';
+import { initHeader } from './header.js';
 import { calculateStats, countByCategory, countByDifficulty } from './collection.js';
 import { renderStats } from './stats.js';
 import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
@@ -21,6 +21,7 @@ import { createLatestRequest } from './latest-request.js';
 import { updateWithTransition } from './motion.js';
 import { showNotice } from './notice.js';
 import { rememberImage } from './shared-image.js';
+import { renderCardMarks } from './user-marks.js';
 import { DEFAULT_QUERY } from './types/catalog-query.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { Exercise } from './types/exercise.js';
@@ -31,7 +32,6 @@ const heading = requireElement('#catalog-title', HTMLHeadingElement);
 const list = requireElement('#catalog-list', HTMLUListElement);
 const pagination = requireElement('#pagination', HTMLElement);
 const template = requireElement('#card-template', HTMLTemplateElement);
-const counter = requireElement('#favorites-counter', HTMLParagraphElement);
 const statsPanel = requireElement('#stats-section', HTMLElement);
 const form = requireElement('#catalog-filter-form', HTMLFormElement);
 const status = requireElement('#catalog-status', HTMLParagraphElement);
@@ -53,8 +53,8 @@ const nextSignal = createLatestRequest();
 
 // Початковий стан - з адреси: будь-який стан каталогу можна відкрити за посиланням
 let state: CatalogQuery = readCatalogQuery(new URLSearchParams(window.location.search));
-// Вибране зберігається поза DOM: картки перебудовуються після кожної зміни стану
-const favorites = new Set<string>();
+// Вибране й рекорди зберігаються поза DOM: картки перебудовуються після кожної зміни стану
+const user = initHeader();
 
 // ---------- Адреса ----------
 
@@ -81,9 +81,7 @@ function writeAddress(mode: 'push' | 'replace'): void {
 // ---------- Завантаження й відображення ----------
 
 function renderItems({ data, total }: Pick<Page<Exercise>, 'data' | 'total'>): void {
-  for (const id of favorites) {
-    list.querySelector(`#exercise-${id} [data-action="favorite"]`)?.setAttribute('aria-pressed', 'true');
-  }
+  renderCardMarks(list, user);
   renderStats(statsPanel, total, calculateStats(data), countByCategory(data), countByDifficulty(data));
 }
 
@@ -224,16 +222,11 @@ view.retryButton.addEventListener('click', () => {
 list.addEventListener('click', (event) => {
   const result = handleCatalogClick(event, list);
   const id = result?.card.dataset.id;
-  if (result?.action !== 'favorite' || id === undefined) {
-    return;
+  if (result?.action === 'favorite' && id !== undefined) {
+    user.toggleFavorite(id);
   }
-  if (result.button.getAttribute('aria-pressed') === 'true') {
-    favorites.add(id);
-  } else {
-    favorites.delete(id);
-  }
-  counter.textContent = formatFavorites(favorites.size);
 });
+user.subscribe(() => renderCardMarks(list, user));
 
 window.addEventListener('pageswap', rememberImage);
 showNotice(requireElement('#notice', HTMLParagraphElement));

@@ -113,6 +113,11 @@ export function formatIntensity(from: number, to: number): string {
   return from === to ? `${from} %` : `${from}-${to} %`;
 }
 
+// «Особистий рекорд: 12 повторень»
+export function formatRecord(reps: number): string {
+  return `Особистий рекорд: ${formatNumber(reps)} ${pluralize(reps, REPETITION_FORMS)}`;
+}
+
 export function formatFavorites(count: number): string {
   return `У вибраному ${formatNumber(count)} ${pluralize(count, EXERCISE_FORMS)}`;
 }

@@ -155,6 +155,7 @@ export interface DetailsPage {
   notFoundTemplate: HTMLTemplateElement;
   crumbCurrent: HTMLElement;
   crumbCategory: HTMLElement;
+  marks: HTMLElement;            // розділ «Мої позначки»
   feedback: HTMLElement;
   feedbackId: HTMLInputElement;
   backBottom: HTMLElement;
@@ -173,6 +174,7 @@ export function renderDetailsPage(result: LookupResult, page: DetailsPage): void
       updatePageMeta(item);
       renderJsonLd(buildExerciseJsonLd(item));
       page.feedbackId.value = item.id;
+      page.marks.hidden = false;
       page.feedback.hidden = false;
       page.backBottom.hidden = false;   // після повтору зі стану помилки посилання повертається
       break;
@@ -184,6 +186,7 @@ export function renderDetailsPage(result: LookupResult, page: DetailsPage): void
       renderNotFound(page.container, page.notFoundTemplate, result.id);
       document.title = buildPageTitle('Позицію не знайдено');
       preventIndexing();
+      page.marks.hidden = true;
       page.feedback.hidden = true;
       page.backBottom.hidden = true;   // у повідомленні вже є посилання на каталог
       break;
@@ -196,12 +199,13 @@ export function renderDetailsPage(result: LookupResult, page: DetailsPage): void
 
 // ---------- Стани завантаження (ЛР13) ----------
 
-// Поки дані завантажуються, форма відгуку схована: ідентифікатор вправи ще невідомий
+// Поки дані завантажуються, позначки й форма відгуку сховані: ідентифікатор вправи ще невідомий
 export function showDetailsLoading(page: DetailsPage): void {
   page.heading.textContent = DEFAULT_HEADING;
   page.lead.hidden = false;
   page.status.textContent = 'Завантаження вправи...';
   page.container.setAttribute('aria-busy', 'true');
+  page.marks.hidden = true;
   page.feedback.hidden = true;
   page.backBottom.hidden = true;
 }
@@ -221,5 +225,6 @@ export function renderDetailsFailure(page: DetailsPage): void {
   page.backBottom.hidden = true;   // посилання на каталог є в блоці помилки
   page.crumbCategory.hidden = true;
   document.title = buildPageTitle('Помилка завантаження');
+  page.marks.hidden = true;
   page.feedback.hidden = true;
 }

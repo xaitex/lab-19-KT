@@ -6,6 +6,7 @@ import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
 import { requireElement } from './dom.js';
 import { buildDetailsUrl, toLocalIsoDate } from './format.js';
+import { initHeader } from './header.js';
 import { readText } from './form-values.js';
 import { EXERCISE_DEPENDENTS_MAP, EXERCISE_RULE_MAP } from './validators.js';
 import { createFormValidation } from './form-validation.js';
@@ -137,4 +138,5 @@ summary.addEventListener('click', validation.onSummaryClick);
 // pageshow, а не одразу: після перезавантаження чи кнопки «Назад» браузер повертає введені значення,
 // і поле опису має відповідати їм
 window.addEventListener('pageshow', () => updateDescriptionRequirement(readSelectedLevel(form), description));
+initHeader();
 void loadExercises();

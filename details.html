@@ -147,6 +147,19 @@
         <p class="back-link"><a href="index.html">&larr; Перейти до каталогу вправ</a></p>
       </template>
 
+      <section id="my-marks" class="my-marks" aria-labelledby="my-marks-title" hidden>
+        <h2 id="my-marks-title">Мої позначки</h2>
+        <button class="card__action" type="button" id="favorite-button" aria-pressed="false">У вибране</button>
+        <form class="my-marks__form" id="record-form">
+          <label class="form__label" for="record-input">Особистий рекорд, повторень за підхід</label>
+          <input class="form__control" type="number" id="record-input" name="record" required min="1" step="1" aria-describedby="record-error">
+          <button class="button button--primary" type="submit">Зберегти</button>
+          <button class="button button--secondary" type="button" id="record-remove" hidden>Вилучити рекорд</button>
+          <p class="form__error" id="record-error"></p>
+        </form>
+        <p class="form-status" id="record-status" role="status"></p>
+      </section>
+
       <section id="comments" class="comments" aria-labelledby="comments-title" hidden>
         <h2 id="comments-title">Коментарі атлетів</h2>
         <p class="comments__status" id="comments-status"></p>
@@ -174,6 +187,7 @@
               <p class="card__desc" hidden><strong>Опис техніки:</strong> <span class="card__value"></span></p>
             </div>
             <p class="card__date"><strong>Дата затвердження:</strong> <time datetime=""></time></p>
+            <p class="card__record" hidden></p>
             <div class="card__footer">
               <p class="card__reps"><strong>Рекомендований обсяг:</strong> <data value=""></data></p>
               <p class="card__level"><strong>Рівень складності:</strong> <span class="card__value"></span></p>

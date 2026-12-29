@@ -3,8 +3,9 @@
 // зображенні тоді ще немає. Тому сторінка, яку залишають, запам'ятовує показане зображення,
 // а сторінка деталей малює його одразу, на час завантаження
 import { setTransitionName } from './motion.js';
+import { getStorage, readItem, writeItem } from './storage.js';
 
-const keyOf = (id: string): string => `image:${id}`;
+const keyOf = (id: string): string => `strength-athlete:image:${id}`;
 
 // Обробник pageswap: подія є лише в браузерах з переходами між сторінками. entry дорівнює null,
 // коли відкривають чужий сайт
@@ -16,19 +17,14 @@ export function rememberImage({ activation }: PageSwapEvent): void {
   }
   const image = document.querySelector(`#exercise-${CSS.escape(id)} .card__image`);
   if (image instanceof HTMLImageElement && image.currentSrc !== '') {
-    sessionStorage.setItem(keyOf(id), image.currentSrc);
+    writeItem(getStorage('sessionStorage'), keyOf(id), image.currentSrc);
   }
 }
 
 // Зображення з картки або null (сторінку відкрито напряму чи сховище недоступне).
 // alt порожній: про завантаження повідомляє статус, а опис матиме головне зображення
 export function createPreview(id: string): HTMLImageElement | null {
-  let src: string | null = null;
-  try {
-    src = sessionStorage.getItem(keyOf(id));
-  } catch {
-    // сховище заборонено налаштуваннями браузера: сторінка працює без зображення з картки
-  }
+  const src = readItem(getStorage('sessionStorage'), keyOf(id));
   if (src === null) {
     return null;
   }
