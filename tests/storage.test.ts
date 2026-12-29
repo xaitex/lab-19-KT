@@ -77,7 +77,7 @@ describe('isRecordReps', () => {
     expect(isRecordReps(value)).toBe(true);
   });
 
-  it.each([0, -1, 2.5, Number.NaN, Number.POSITIVE_INFINITY, '12', null, undefined])(
+  it.each([0, -1, 2.5, 2 ** 53, Number.NaN, Number.POSITIVE_INFINITY, '12', null, undefined])(
     '%s - не рекорд',
     (value) => {
       expect(isRecordReps(value)).toBe(false);
@@ -166,6 +166,11 @@ describe('читання й запис', () => {
       throw new DOMException('Заборонено', 'SecurityError');
     });
     expect(readItem(localStorage, THEME_KEY)).toBeNull();
+  });
+
+  it('відсутній ключ - null, а не порожній рядок', () => {
+    expect(readItem(localStorage, 'немає')).toBeNull();
+    expect(readItem(null, THEME_KEY)).toBeNull();
   });
 
   it('без сховища читаються значення за замовчуванням, а запис повертає false', () => {

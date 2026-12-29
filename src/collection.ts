@@ -21,11 +21,6 @@ function matchesNeedle(item: Exercise, needle: string): boolean {
   );
 }
 
-export function matchesQuery(item: Exercise, query: string): boolean {
-  const needle = normalize(query);
-  return needle === '' || matchesNeedle(item, needle);
-}
-
 // Пошук за назвою й описом техніки; порожній запит означає «без обмежень»
 export function filterByQuery(items: readonly Exercise[], query: string): Exercise[] {
   const needle = normalize(query);

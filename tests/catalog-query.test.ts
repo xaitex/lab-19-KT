@@ -5,10 +5,12 @@ import {
   readCatalogQuery,
   writeCatalogQuery,
 } from '../src/catalog-query.js';
-import { readQueryFromForm } from '../src/filter-form.js';
+import { requireElement } from '../src/dom.js';
+import { fillFilterForm, readQueryFromForm } from '../src/filter-form.js';
 import { DEFAULT_QUERY } from '../src/types/catalog-query.js';
 import type { CatalogQuery } from '../src/types/catalog-query.js';
 import { toFormData } from './helpers.js';
+import { openCatalog } from './pages.js';
 
 const query: CatalogQuery = {
   query: 'жим',
@@ -66,6 +68,11 @@ describe('buildCatalogParams', () => {
     });
   });
 
+  it('позначку «лише базові» передає як умову', () => {
+    const { _where } = buildCatalogParams({ ...DEFAULT_QUERY, baseOnly: true }, 6);
+    expect(JSON.parse(_where ?? '')).toEqual({ isBase: { eq: true } });
+  });
+
   it('без умов не додає _where', () => {
     expect(buildCatalogParams(DEFAULT_QUERY, 6)).not.toHaveProperty('_where');
   });
@@ -91,4 +98,11 @@ describe('readQueryFromForm', () => {
     });
     expect(readQueryFromForm(data)).toEqual({ ...query, page: 1 });
   });
+});
+
+it('fillFilterForm заповнює справжню форму так, що з неї читається той самий стан', () => {
+  openCatalog();
+  const form = requireElement('#catalog-filter-form', HTMLFormElement);
+  fillFilterForm(form, query);
+  expect(readQueryFromForm(new FormData(form))).toEqual({ ...query, page: 1 });
 });

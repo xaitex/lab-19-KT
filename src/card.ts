@@ -4,7 +4,7 @@ import { buildImagePath, buildSrcset, CARD_SIZES, IMAGE_WIDTHS } from './images.
 import { setTransitionName } from './motion.js';
 import type { Exercise } from './types/exercise.js';
 
-// Картки з'являються одна за одною (--stagger-step у css/main.css). Далі восьмої затримка не росте:
+// Картки з'являються одна за одною (--stagger-step у main.css). Далі восьмої затримка не росте:
 // двадцята картка не повинна чекати майже секунду
 const MAX_STAGGER_INDEX = 8;
 

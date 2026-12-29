@@ -17,7 +17,7 @@ export function setPending(form: HTMLFormElement, pending: boolean): void {
 
 export type StatusKind = 'pending' | 'success' | 'error' | 'info';
 
-// Повідомлення в області role="status"; вигляд визначає атрибут data-kind (css/main.css)
+// Повідомлення в області role="status"; вигляд визначає атрибут data-kind (main.css)
 export function showStatus(element: HTMLElement, kind: StatusKind, text: string): void {
   element.dataset.kind = kind;
   element.textContent = text;

@@ -24,5 +24,17 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     pool: 'vmThreads', // одне середовище jsdom на потік, а не на кожен файл
+    coverage: {
+      include: ['src/**/*.ts', 'html-partials.ts'],
+      exclude: ['src/types/**'],
+      reporter: [['text', { skipFull: false }], 'html'],
+      thresholds: {
+        // модулі обробки даних, збереження й клієнта API
+        'src/{storage,user-state,http-service,mock-service,retry,delay,debounce,latest-request,errors,load-state}.ts':
+          { lines: 80 },
+        'src/{collection,paginate,catalog-query,parse,guards,format,validators,form-data,form-values,item-diff,item-draft}.ts':
+          { lines: 80 },
+      },
+    },
   },
 });
