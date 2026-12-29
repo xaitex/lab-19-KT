@@ -1,5 +1,6 @@
 // Спільна шапка всіх сторінок (partials/site-header.html): лічильник вибраного, перемикач теми
 // й повідомлення, якщо браузер не дав зберегти вибір
+import './load-header.js';
 import { requireElement } from './dom.js';
 import { formatFavorites } from './format.js';
 import { getStorage } from './storage.js';
