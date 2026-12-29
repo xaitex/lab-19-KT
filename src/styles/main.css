@@ -2261,16 +2261,31 @@
     }
   }
 
-  /* Порожня жива область не займає рядка шапки (див. .form-status) */
+  /* Смужка внизу вікна, а не рядок шапки: зберегти вибір не вдається й тоді, коли шапку вже
+     прогорнуто. Вміст не зсувається, а клацання проходять крізь неї */
   .site-header__status {
-    flex: 1 1 100%;
-    margin: 0;
-    font-size: 0.875rem;
-    font-weight: 600;
+    position: fixed;
+    z-index: 1;
+    inset-block-end: var(--space-s);
+    inset-inline: var(--space-s);
+    max-inline-size: 36rem;
+    margin: 0 auto;
+    pointer-events: none;
   }
 
-  .site-header__status:empty {
-    position: absolute;
+  .site-header__status:not(:empty) {
+    padding: var(--space-s) var(--space-m);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-m);
+    background-color: var(--color-header-bg);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Смужка не накриває елемент, на який перейшов фокус */
+  :root:has(.site-header__status:not(:empty)) {
+    scroll-padding-block-end: 6rem;
   }
 
   .card__record {
