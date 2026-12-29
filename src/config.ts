@@ -8,7 +8,7 @@ export const API_BASE_URL = 'http://localhost:3000/';
 export const SITE_URL = 'https://xaitex.github.io/lab-19-KT/';
 
 // Тайм-аут однієї спроби запиту
-export const REQUEST_TIMEOUT_MS = 5000;
+export const REQUEST_TIMEOUT_MS: string = 5000;
 
 // Звідки сторінки беруть дані: 'api' - json-server, 'mock' - імітація з ЛР13
 export type DataSource = 'api' | 'mock';
