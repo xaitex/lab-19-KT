@@ -20,7 +20,6 @@ export function toNewExercise(draft: ExerciseDraft): NewExercise {
 
 // Поля, яких немає у формі, беруться з вихідної вправи: інакше різниця «стерла» б
 // програму за рівнями, біомеханіку чи зображення
-export function mergeDraft(original: Exercise, draft: ExerciseDraft): NewExercise {
-  const { id, ...fields } = original;
-  return { ...fields, ...draft };
+export function mergeDraft(original: Exercise, draft: ExerciseDraft): Exercise {
+  return { ...original, ...draft };
 }

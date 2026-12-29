@@ -132,11 +132,15 @@ form.addEventListener('reset', () => {
   description.input.value = '';
   updateDescriptionRequirement(null, description);
 });
-description.openButton.addEventListener('click', () => openDescription(description));
+description.openButton.addEventListener('click', () => {
+  openDescription(description);
+});
 summary.addEventListener('click', validation.onSummaryClick);
 
 // pageshow, а не одразу: після перезавантаження чи кнопки «Назад» браузер повертає введені значення,
 // і поле опису має відповідати їм
-window.addEventListener('pageshow', () => updateDescriptionRequirement(readSelectedLevel(form), description));
+window.addEventListener('pageshow', () => {
+  updateDescriptionRequirement(readSelectedLevel(form), description);
+});
 initHeader();
 void loadExercises();

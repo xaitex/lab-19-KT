@@ -22,9 +22,9 @@ export const CARD_SIZES = [
 
 // Адреса відносна, як і решта посилань сторінок: працює і локально, і в підкаталозі GitHub Pages
 export function buildImagePath(id: string, width: number): string {
-  return `images/${encodeURIComponent(id)}-${width}.webp`;
+  return `images/${encodeURIComponent(id)}-${String(width)}.webp`;
 }
 
 export function buildSrcset(id: string, widths: readonly number[]): string {
-  return widths.map((width) => `${buildImagePath(id, width)} ${width}w`).join(', ');
+  return widths.map((width) => `${buildImagePath(id, width)} ${String(width)}w`).join(', ');
 }

@@ -19,6 +19,8 @@ export function getField(form: HTMLFormElement, name: string): FormField | null 
   return getFields(form).find((field) => field.name === name) ?? null;
 }
 
-export function isRadio(field: FormField): field is HTMLInputElement {
-  return field instanceof HTMLInputElement && field.type === 'radio';
+// boolean, а не «field is HTMLInputElement»: у гілці «ні» компілятор виключив би з типу
+// і звичайні текстові поля, які теж є HTMLInputElement
+export function isRadio(field: FormField): boolean {
+  return field.type === 'radio';
 }

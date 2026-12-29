@@ -7,10 +7,10 @@ import { getStorage, readItem, writeItem } from './storage.js';
 
 const keyOf = (id: string): string => `strength-athlete:image:${id}`;
 
-// Обробник pageswap: подія є лише в браузерах з переходами між сторінками. entry дорівнює null,
-// коли відкривають чужий сайт
+// Обробник pageswap: подія є лише в браузерах з переходами між сторінками. activation дорівнює
+// null, коли відкривають чужий сайт
 export function rememberImage({ activation }: PageSwapEvent): void {
-  const address = activation?.entry?.url ?? null;
+  const address = activation?.entry.url ?? null;
   const id = address === null ? null : new URL(address).searchParams.get('id');
   if (id === null) {
     return;

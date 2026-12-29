@@ -26,7 +26,7 @@ import type { MarksView } from './user-marks.js';
 // Дозвіл на перехід між сторінками (@view-transition у main.css) браузер перевіряє перед першим кадром.
 // Коли таблиця стилів прийшла не з кешу, вона до цієї миті завантажена, але ще не застосована,
 // і Chrome відхиляє перехід. Читання обчисленого стилю змушує застосувати її зараз
-void getComputedStyle(document.documentElement).viewTransitionName;
+getComputedStyle(document.documentElement).getPropertyValue('view-transition-name');
 
 const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 
@@ -171,9 +171,13 @@ async function openDetails(): Promise<void> {
 
 // Кнопка повтору зникає разом із блоком помилки, і фокус губився б на body:
 // після завантаження він переходить на заголовок сторінки
-view.retryButton.addEventListener('click', async () => {
+async function retryLoading(): Promise<void> {
   await openDetails();
   page.heading.focus();
+}
+
+view.retryButton.addEventListener('click', () => {
+  void retryLoading();
 });
 
 relatedView.list.addEventListener('click', (event) => {

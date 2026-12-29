@@ -4,7 +4,7 @@ import type { Level, MuscleGroup } from './types/exercise.js';
 // Адреса сторінки деталей: значення id кодується автоматично
 export function buildDetailsUrl(id: string, base: string = window.location.href): string {
   const url = new URL('details.html', base);
-  url.searchParams.set('id', String(id));
+  url.searchParams.set('id', id);
   return url.href;
 }
 
@@ -96,7 +96,7 @@ export function pluralize(count: number, forms: PluralForms): string {
 
 // «25 підйомів (5×5)»: загальний обсяг і схема «підходи × повторення»
 export function formatReps(reps: number, sets: number): string {
-  return `${formatNumber(reps)} ${pluralize(reps, LIFT_FORMS)} (${sets}×${reps / sets})`;
+  return `${formatNumber(reps)} ${pluralize(reps, LIFT_FORMS)} (${formatNumber(sets)}×${formatNumber(reps / sets)})`;
 }
 
 // «8-10 повторень» або «5 повторень»; форма слова - за верхньою межею
@@ -110,7 +110,7 @@ export function formatIntensity(from: number, to: number): string {
   if (to === 0) {
     return 'власна вага';
   }
-  return from === to ? `${from} %` : `${from}-${to} %`;
+  return from === to ? `${formatNumber(from)} %` : `${formatNumber(from)}-${formatNumber(to)} %`;
 }
 
 // «Особистий рекорд: 12 повторень»
@@ -153,7 +153,7 @@ export function formatFoundPage({ total, page, pages }: { total: number; page: n
 const pad = (value: number): string => String(value).padStart(2, '0');
 
 export function toLocalIsoDate(date: Date): string {
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 export function toLocalIsoDateTime(date: Date): string {

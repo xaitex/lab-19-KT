@@ -1,6 +1,7 @@
 // Перевірка полів форми: Constraint Validation API + власні правила, показ помилок
 // біля полів і зведення перед формою.
 import { requireElement } from './dom.js';
+import { formatNumber } from './format.js';
 import { getField, getFields, isFormField, isRadio } from './form-fields.js';
 import type { FormField } from './form-fields.js';
 import { getNativeMessage } from './messages.js';
@@ -140,7 +141,7 @@ export function renderErrorSummary(summary: HTMLElement, errors: readonly FieldE
     item.append(link);
     return item;
   });
-  requireElement('.error-summary__title', HTMLHeadingElement, summary).textContent = `У формі є помилки: ${errors.length}`;
+  requireElement('.error-summary__title', HTMLHeadingElement, summary).textContent = `У формі є помилки: ${formatNumber(errors.length)}`;
   requireElement('.error-summary__list', HTMLUListElement, summary).replaceChildren(...items);
   summary.hidden = errors.length === 0;
 }
@@ -167,14 +168,16 @@ export interface FormValidationOptions<Context> {
   dependents?: DependentsMap;
 }
 
+// Властивості-функції, а не методи: точки входу передають їх в addEventListener окремо від об'єкта,
+// і такий запис обіцяє, що this вони не використовують
 export interface FormValidation {
-  onInput(event: Event): void;
-  onChange(event: Event): void;
-  onFocusOut(event: FocusEvent): void;
-  validateAll(): boolean;
-  reset(): void;
-  onSummaryClick(event: MouseEvent): void;
-  showError(name: string, message: string): void;
+  onInput: (event: Event) => void;
+  onChange: (event: Event) => void;
+  onFocusOut: (event: FocusEvent) => void;
+  validateAll: () => boolean;
+  reset: () => void;
+  onSummaryClick: (event: MouseEvent) => void;
+  showError: (name: string, message: string) => void;
 }
 
 // Обробники для подій форми. Реєструє їх точка входу на самій формі (делегування).

@@ -175,7 +175,9 @@ function startEditing(item: Exercise, exercises: readonly Exercise[]): void {
     clearStatus(formStatus);
   });
   summary.addEventListener('click', validation.onSummaryClick);
-  description.openButton.addEventListener('click', () => openDescription(description));
+  description.openButton.addEventListener('click', () => {
+    openDescription(description);
+  });
   deleteButton.addEventListener('click', () => {
     void removeItem();
   });

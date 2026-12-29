@@ -56,7 +56,7 @@ export function createProgramRow(level: ProgramLevel): HTMLTableRowElement {
   header.textContent = level.level;
 
   const rest = document.createElement('time');
-  rest.dateTime = `PT${level.restMinutes}M`;
+  rest.dateTime = `PT${String(level.restMinutes)}M`;
   rest.textContent = `${formatNumber(level.restMinutes)} ${pluralize(level.restMinutes, MINUTE_FORMS)}`;
 
   row.append(

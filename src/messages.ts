@@ -15,7 +15,7 @@ const isDateType = (field: FormField): boolean => field.type === 'date' || field
 // '2024-01-01' -> '01.01.2024', '2026-12-07T08:00' -> '07.12.2026 08:00'
 export function formatBound(value: string): string {
   const [date = '', time] = value.split('T');
-  const [year, month, day] = date.split('-');
+  const [year = '', month = '', day = ''] = date.split('-');
   return time === undefined ? `${day}.${month}.${year}` : `${day}.${month}.${year} ${time}`;
 }
 

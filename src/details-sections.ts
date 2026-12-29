@@ -1,7 +1,7 @@
 // Додаткові розділи сторінки деталей (варіант 8): коментарі атлетів і вправи
 // на ту саму групу м'язів іншого рівня складності
 import { createCard } from './card.js';
-import { formatDate } from './format.js';
+import { formatDate, formatNumber } from './format.js';
 import type { ExerciseComment } from './types/comment.js';
 import type { Exercise } from './types/exercise.js';
 
@@ -18,7 +18,7 @@ export function createCommentItem(comment: ExerciseComment): HTMLLIElement {
   article.className = 'comment';
   const title = document.createElement('h3');
   title.className = 'comment__author';
-  title.textContent = `${comment.author}, оцінка ${comment.rating} з 5`;
+  title.textContent = `${comment.author}, оцінка ${formatNumber(comment.rating)} з 5`;
   const text = document.createElement('p');
   text.className = 'comment__text';
   text.textContent = comment.text;

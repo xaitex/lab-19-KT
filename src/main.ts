@@ -150,7 +150,9 @@ function applyForm(mode: 'push' | 'replace'): void {
 }
 
 // replaceState під час набору: інакше кожна пауза стала б окремим кроком кнопки «Назад»
-const applySearch = debounce(() => applyForm('replace'), SEARCH_DELAY_MS);
+const applySearch = debounce(() => {
+  applyForm('replace');
+}, SEARCH_DELAY_MS);
 
 // Поле пошуку: ціль події звужується до HTMLInputElement перед зверненням до name
 function isSearchField(target: EventTarget | null): boolean {
@@ -226,7 +228,9 @@ list.addEventListener('click', (event) => {
     user.toggleFavorite(id);
   }
 });
-user.subscribe(() => renderCardMarks(list, user));
+user.subscribe(() => {
+  renderCardMarks(list, user);
+});
 
 window.addEventListener('pageswap', rememberImage);
 showNotice(requireElement('#notice', HTMLParagraphElement));
