@@ -23,5 +23,6 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    pool: 'vmThreads', // одне середовище jsdom на потік, а не на кожен файл
   },
 });
